@@ -19,13 +19,15 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2024 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.core.deserializer;
 
 import com.buession.core.Customizer;
 import com.buession.core.type.TypeReference;
+
+import java.util.function.Consumer;
 
 /**
  * JSON 反序列化
@@ -60,9 +62,26 @@ public interface JsonDeserializer<T> extends Deserializer {
 	 *
 	 * @since 3.0.0
 	 */
+	@Deprecated
 	default void configure(T object, Customizer<T> customizer) {
 		if(customizer != null){
 			customizer.customize(object);
+		}
+	}
+
+	/**
+	 * 反序列化配置
+	 *
+	 * @param object
+	 * 		JSON 原生对象
+	 * @param consumer
+	 * 		配置定制
+	 *
+	 * @since 5.0.2
+	 */
+	default void configure(T object, Consumer<T> consumer) {
+		if(consumer != null){
+			consumer.accept(object);
 		}
 	}
 

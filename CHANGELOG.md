@@ -73,6 +73,7 @@ Buession Framework Changelog
 ### 🔨依赖升级
 
 - [依赖库版本升级和安全漏洞修复](https://github.com/buession/buession-parent/releases/tag/v5.0.0)
+- [geoip2](https://dev.maxmind.com/geoip?lang=en) 版本升级至 5.3.0
 
 ### ⭐ 新特性
 
@@ -80,12 +81,9 @@ Buession Framework Changelog
 
 ### 🔔 变化
 
-- javax.validation 更换为 jakarta.validation
-- maxmind 数据库从代码中移除
-- geoip model 类型从 class 变更未 record
-- 删除模块 buession-beans
-- 删除模块 buession-thesaurus
-- 模块 buession-net 整合至 buession-core 中
+- com.buession.core.Configurer 不再推荐使用
+- com.buession.core.Customizer 不再推荐使用
+- com.buession.core.serializer.JsonSerializer 和 com.buession.core.serializer.JsonDeserializer 可以通过 java.util.function.Consumer 定制配置
 
 ### 🐞 Bug 修复
 
