@@ -27,26 +27,27 @@ package com.buession.core.character;
 /**
  * @author Yong.Teng
  */
+@Deprecated
 public interface CharStream {
 
-    char read() throws java.io.IOException;
+	char read() throws java.io.IOException;
 
-    int getBeginLine();
+	int getBeginLine();
 
-    int getEndLine();
+	int getEndLine();
 
-    int getBeginColumn();
+	int getBeginColumn();
 
-    int getEndColumn();
+	int getEndColumn();
 
-    void backup(int amount);
+	void backup(int amount);
 
-    char beginToken() throws java.io.IOException;
+	char beginToken() throws java.io.IOException;
 
-    char[] getSuffix(int length);
+	char[] getSuffix(int length);
 
-    String getImage();
+	String getImage();
 
-    void done();
+	void done();
 
 }

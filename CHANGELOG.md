@@ -84,6 +84,7 @@ Buession Framework Changelog
 - com.buession.core.Configurer 不再推荐使用
 - com.buession.core.Customizer 不再推荐使用
 - com.buession.core.serializer.JsonSerializer 和 com.buession.core.serializer.JsonDeserializer 可以通过 java.util.function.Consumer 定制配置
+- com.buession.core.character.CharStream 不再推荐使用
 
 ### 🐞 Bug 修复
 
