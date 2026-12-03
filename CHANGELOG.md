@@ -18,6 +18,10 @@ Buession Framework Changelog
 - com.buession.web.mvc.view.document.MetaData 变为 record 类
 - 补充文件 MIME
 
+### ⏪ 优化
+
+- 优化 redis 连接关闭
+
 ### 🐞 Bug 修复
 
 - 修复 File 获取 MiME TYpe 时，扩展名中有 _ 和 - 获取失败的问题

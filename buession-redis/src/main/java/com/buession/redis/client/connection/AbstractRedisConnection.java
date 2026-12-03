@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2024 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.redis.client.connection;
@@ -331,15 +331,25 @@ public abstract class AbstractRedisConnection<C> implements RedisConnection {
 		}
 	}
 
+	@Deprecated
 	@Override
 	public void destroy() throws IOException {
-		logger.info("Destroy redis server.");
-		doDestroy();
+		close();
 	}
 
 	@Override
 	public void close() throws IOException {
 		logger.info("Closing redis server.");
+
+		if(pipeline != null){
+			pipeline.close();
+			pipeline = null;
+		}
+		if(transaction != null){
+			transaction.close();
+			transaction = null;
+		}
+
 		doClose();
 	}
 
@@ -359,8 +369,6 @@ public abstract class AbstractRedisConnection<C> implements RedisConnection {
 	protected abstract Status doConnect() throws RedisConnectionFailureException;
 
 	protected abstract RedisException executeException(final Exception e);
-
-	protected abstract void doDestroy() throws IOException;
 
 	protected abstract void doClose() throws IOException;
 
