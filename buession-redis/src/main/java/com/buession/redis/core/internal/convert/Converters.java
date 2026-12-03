@@ -39,32 +39,22 @@ import java.util.List;
  */
 public interface Converters {
 
-	static ListConverter<byte[], String> binaryListStringListConverter() {
-		return new ListConverter<>(SafeEncoder::encode);
-	}
+	ListConverter<byte[], String> BINARY_LIST_STRING_LIST_CONVERTER = new ListConverter<>(SafeEncoder::encode);
 
-	static ListConverter<String, byte[]> stringListBinaryListConverter() {
-		return new ListConverter<>(SafeEncoder::encode);
-	}
+	ListConverter<String, byte[]> STRING_LIST_BINARY_LIST_CONVERTER = new ListConverter<>(SafeEncoder::encode);
+
+	SetConverter<byte[], String> BINARY_SET_STRING_SET_CONVERTER = new SetConverter<>(SafeEncoder::encode);
+
+	SetConverter<String, byte[]> STRING_SET_BINARY_SET_CONVERTER = new SetConverter<>(SafeEncoder::encode);
+
+	MapConverter<byte[], byte[], String, String> BINARY_MAP_STRING_MAP_CONVERTER = new MapConverter<>(
+			SafeEncoder::encode, SafeEncoder::encode);
+
+	MapConverter<String, String, byte[], byte[]> STRING_MAP_BINARY_MAP_CONVERTER = new MapConverter<>(
+			SafeEncoder::encode, SafeEncoder::encode);
 
 	static <T> Converter<List<T>, T> list0Converter() {
 		return (value)->Validate.isEmpty(value) ? null : value.get(0);
-	}
-
-	static SetConverter<byte[], String> binarySetStringSetConverter() {
-		return new SetConverter<>(SafeEncoder::encode);
-	}
-
-	static SetConverter<String, byte[]> stringSetBinarySetConverter() {
-		return new SetConverter<>(SafeEncoder::encode);
-	}
-
-	static MapConverter<byte[], byte[], String, String> binaryMapStringMapConverter() {
-		return new MapConverter<>(SafeEncoder::encode, SafeEncoder::encode);
-	}
-
-	static MapConverter<String, String, byte[], byte[]> stringMapBinaryMapConverter() {
-		return new MapConverter<>(SafeEncoder::encode, SafeEncoder::encode);
 	}
 
 	@SuppressWarnings({"unchecked"})

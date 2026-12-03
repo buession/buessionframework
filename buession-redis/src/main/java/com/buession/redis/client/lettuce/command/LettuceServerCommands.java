@@ -313,7 +313,7 @@ public final class LettuceServerCommands extends AbstractLettuceRedisCommands im
 	public Map<byte[], byte[]> configGet(final byte[]... parameters) {
 		final CommandArguments args = CommandArguments.create(parameters);
 		return executeCommand(RedisCommand.CONFIG_GET, args, (cmd)->cmd.configGet(SafeEncoder.encode(parameters)),
-				(cmd)->cmd.configGet(SafeEncoder.encode(parameters)), Converters.stringMapBinaryMapConverter());
+				(cmd)->cmd.configGet(SafeEncoder.encode(parameters)), Converters.STRING_MAP_BINARY_MAP_CONVERTER);
 	}
 
 	@Override

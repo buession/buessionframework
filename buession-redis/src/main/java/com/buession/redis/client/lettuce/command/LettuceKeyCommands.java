@@ -603,7 +603,7 @@ public final class LettuceKeyCommands extends AbstractLettuceRedisCommands imple
 	public List<String> sort(final String key) {
 		final CommandArguments args = CommandArguments.create(key);
 		return executeCommand(RedisCommand.SORT, args, (cmd)->cmd.sort(SafeEncoder.encode(key)),
-				(cmd)->cmd.sort(SafeEncoder.encode(key)), Converters.binaryListStringListConverter());
+				(cmd)->cmd.sort(SafeEncoder.encode(key)), Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -711,7 +711,7 @@ public final class LettuceKeyCommands extends AbstractLettuceRedisCommands imple
 	public List<String> sortRo(final String key) {
 		final CommandArguments args = CommandArguments.create(key);
 		return executeCommand(RedisCommand.SORT_RO, args, (cmd)->cmd.sortReadOnly(SafeEncoder.encode(key)),
-				(cmd)->cmd.sortReadOnly(SafeEncoder.encode(key)), Converters.binaryListStringListConverter());
+				(cmd)->cmd.sortReadOnly(SafeEncoder.encode(key)), Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -852,7 +852,7 @@ public final class LettuceKeyCommands extends AbstractLettuceRedisCommands imple
 
 	private List<String> stringSort(final byte[] key, final SortArgs sortArgs, final CommandArguments args) {
 		return executeCommand(RedisCommand.SORT, args, (cmd)->cmd.sort(key, sortArgs), (cmd)->cmd.sort(key, sortArgs),
-				Converters.binaryListStringListConverter());
+				Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	private List<byte[]> binarySort(final byte[] key, final SortArgs sortArgs, final CommandArguments args) {
@@ -867,7 +867,7 @@ public final class LettuceKeyCommands extends AbstractLettuceRedisCommands imple
 
 	private List<String> stringSortRo(final byte[] key, final SortArgs sortArgs, final CommandArguments args) {
 		return executeCommand(RedisCommand.SORT_RO, args, (cmd)->cmd.sortReadOnly(key, sortArgs),
-				(cmd)->cmd.sortReadOnly(key, sortArgs), Converters.binaryListStringListConverter());
+				(cmd)->cmd.sortReadOnly(key, sortArgs), Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	private List<byte[]> binarySortRo(final byte[] key, final SortArgs sortArgs, final CommandArguments args) {

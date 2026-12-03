@@ -260,7 +260,7 @@ public final class LettuceListCommands extends AbstractLettuceRedisCommands impl
 	public List<String> lPop(final String key, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(Keyword.Common.COUNT).add(count);
 		return executeCommand(RedisCommand.LPOP, args, (cmd)->cmd.lpop(SafeEncoder.encode(key), count),
-				(cmd)->cmd.lpop(SafeEncoder.encode(key), count), Converters.binaryListStringListConverter());
+				(cmd)->cmd.lpop(SafeEncoder.encode(key), count), Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -370,7 +370,7 @@ public final class LettuceListCommands extends AbstractLettuceRedisCommands impl
 	public List<String> lRange(final String key, final long start, final long end) {
 		final CommandArguments args = CommandArguments.create(key).add(start).add(end);
 		return executeCommand(RedisCommand.LRANGE, args, (cmd)->cmd.lrange(SafeEncoder.encode(key), start, end),
-				(cmd)->cmd.lrange(SafeEncoder.encode(key), start, end), Converters.binaryListStringListConverter());
+				(cmd)->cmd.lrange(SafeEncoder.encode(key), start, end), Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -441,7 +441,7 @@ public final class LettuceListCommands extends AbstractLettuceRedisCommands impl
 	public List<String> rPop(final String key, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(count);
 		return executeCommand(RedisCommand.RPOP, args, (cmd)->cmd.rpop(SafeEncoder.encode(key), count),
-				(cmd)->cmd.rpop(SafeEncoder.encode(key), count), Converters.binaryListStringListConverter());
+				(cmd)->cmd.rpop(SafeEncoder.encode(key), count), Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -501,7 +501,7 @@ public final class LettuceListCommands extends AbstractLettuceRedisCommands impl
 	                                                    final LMPopArgs lmPopArgs, final CommandArguments args) {
 		return executeCommand(RedisCommand.BLMPOP, args, (cmd)->cmd.blmpop(timeout, lmPopArgs, keys),
 				(cmd)->cmd.blmpop(timeout, lmPopArgs, keys),
-				new KeyValueConverter<>(SafeEncoder::encode, Converters.binaryListStringListConverter()));
+				new KeyValueConverter<>(SafeEncoder::encode, Converters.BINARY_LIST_STRING_LIST_CONVERTER));
 	}
 
 	private KeyValue<byte[], List<byte[]>> binaryBlMPop(final byte[][] keys, final int timeout,
@@ -514,7 +514,7 @@ public final class LettuceListCommands extends AbstractLettuceRedisCommands impl
 	                                                   final CommandArguments args) {
 		return executeCommand(RedisCommand.LMPOP, args, (cmd)->cmd.lmpop(lmPopArgs, keys),
 				(cmd)->cmd.lmpop(lmPopArgs, keys),
-				new KeyValueConverter<>(SafeEncoder::encode, Converters.binaryListStringListConverter()));
+				new KeyValueConverter<>(SafeEncoder::encode, Converters.BINARY_LIST_STRING_LIST_CONVERTER));
 	}
 
 	private KeyValue<byte[], List<byte[]>> binaryLMPop(final byte[][] keys, final LMPopArgs lmPopArgs,

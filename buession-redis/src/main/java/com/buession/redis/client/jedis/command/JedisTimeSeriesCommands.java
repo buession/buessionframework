@@ -503,7 +503,7 @@ public final class JedisTimeSeriesCommands extends AbstractJedisRedisCommands im
 		final CommandArguments args = CommandArguments.create(filters);
 		return executeCommand(RedisCommand.TS_QUERYINDEX, args, (cmd)->cmd.tsQueryIndex(SafeEncoder.encode(filters)),
 				(cmd)->cmd.tsQueryIndex(SafeEncoder.encode(filters)),
-				(cmd)->cmd.tsQueryIndex(SafeEncoder.encode(filters)), Converters.stringListBinaryListConverter());
+				(cmd)->cmd.tsQueryIndex(SafeEncoder.encode(filters)), Converters.STRING_LIST_BINARY_LIST_CONVERTER);
 	}
 
 	@Override

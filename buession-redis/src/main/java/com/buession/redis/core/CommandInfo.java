@@ -38,9 +38,9 @@ import java.util.Set;
  * @since 4.0.0
  */
 public record CommandInfo(String name, RedisCommand redisCommand, RedisCommandGroup group, Integer arity,
-                          Set<Flag> flags, Integer firstKey, Integer lastKey, Integer step,
-                          Set<AclCategory> aclCategories, Tips tips, List<KeySpecification> keySpecifications,
-                          List<String> subcommands) {
+						  Set<Flag> flags, Integer firstKey, Integer lastKey, Integer step,
+						  Set<AclCategory> aclCategories, Tips tips, List<KeySpecification> keySpecifications,
+						  List<String> subcommands) {
 
 	@Override
 	public String toString() {
@@ -105,7 +105,7 @@ public record CommandInfo(String name, RedisCommand redisCommand, RedisCommandGr
 	}
 
 	public record Tips(Boolean nondeterministicOutput, Boolean nondeterministicOutputOrder, RequestPolicy requestPolicy,
-	                   ResponsePolicy responsePolicy) {
+					   ResponsePolicy responsePolicy) {
 
 		@Override
 		public String toString() {

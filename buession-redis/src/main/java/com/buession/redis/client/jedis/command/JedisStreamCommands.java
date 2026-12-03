@@ -124,7 +124,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntryDeletionResult> xAckDel(final String key, final String groupName,
-	                                               final StreamEntryId... ids) {
+												   final StreamEntryId... ids) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add("IDS").add(ids.length).add(ids);
 		return executeCommand(RedisCommand.XACKDEL, args, (cmd)->cmd.xackdel(key, groupName, streamEntryIds(ids)),
 				(cmd)->cmd.xackdel(key, groupName, streamEntryIds(ids)),
@@ -134,7 +134,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntryDeletionResult> xAckDel(final byte[] key, final byte[] groupName,
-	                                               final StreamEntryId... ids) {
+												   final StreamEntryId... ids) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add("IDS").add(ids.length).add(ids);
 		return executeCommand(RedisCommand.XACKDEL, args, (cmd)->cmd.xackdel(key, groupName, binaryStreamEntryIds(ids)),
 				(cmd)->cmd.xackdel(key, groupName, binaryStreamEntryIds(ids)),
@@ -144,8 +144,8 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntryDeletionResult> xAckDel(final String key, final String groupName,
-	                                               final StreamDeletionPolicy deletionPolicy,
-	                                               final StreamEntryId... ids) {
+												   final StreamDeletionPolicy deletionPolicy,
+												   final StreamEntryId... ids) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(deletionPolicy).add("IDS")
 				.add(ids.length)
 				.add(ids);
@@ -161,8 +161,8 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntryDeletionResult> xAckDel(final byte[] key, final byte[] groupName,
-	                                               final StreamDeletionPolicy deletionPolicy,
-	                                               final StreamEntryId... ids) {
+												   final StreamDeletionPolicy deletionPolicy,
+												   final StreamEntryId... ids) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(deletionPolicy).add("IDS")
 				.add(ids.length)
 				.add(ids);
@@ -185,28 +185,27 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	@Override
 	public StreamEntryId xAdd(final byte[] key, final StreamEntryId id, final Map<byte[], byte[]> hash) {
 		final CommandArguments args = CommandArguments.create(key).add(id).add(hash);
-		final MapConverter<byte[], byte[], String, String> mapConverter = Converters.binaryMapStringMapConverter();
-		return xAdd(SafeEncoder.encode(key), id, mapConverter.convert(hash), args);
+		return xAdd(SafeEncoder.encode(key), id, Converters.BINARY_MAP_STRING_MAP_CONVERTER.convert(hash), args);
 	}
 
 	@Override
 	public StreamEntryId xAdd(final String key, final StreamEntryId id, final Map<String, String> hash,
-	                          final XAddArgument xAddArgument) {
+							  final XAddArgument xAddArgument) {
 		final CommandArguments args = CommandArguments.create(key).add(xAddArgument).add(id).add(hash);
 		return xAdd(key, id, hash, xAddArgument, args);
 	}
 
 	@Override
 	public StreamEntryId xAdd(final byte[] key, final StreamEntryId id, final Map<byte[], byte[]> hash,
-	                          final XAddArgument xAddArgument) {
+							  final XAddArgument xAddArgument) {
 		final CommandArguments args = CommandArguments.create(key).add(xAddArgument).add(id).add(hash);
-		final MapConverter<byte[], byte[], String, String> mapConverter = Converters.binaryMapStringMapConverter();
-		return xAdd(SafeEncoder.encode(key), id, mapConverter.convert(hash), xAddArgument, args);
+		return xAdd(SafeEncoder.encode(key), id, Converters.BINARY_MAP_STRING_MAP_CONVERTER.convert(hash), xAddArgument,
+				args);
 	}
 
 	@Override
 	public AutoClaimInfo<String, String> xAutoClaim(final String key, final String groupName, final String consumerName,
-	                                                final int minIdleTime, final StreamEntryId start) {
+													final int minIdleTime, final StreamEntryId start) {
 		final CommandArguments args = CommandArguments.create(key).add(groupName, consumerName).add(minIdleTime)
 				.add(start);
 		return xAutoClaim(key, groupName, consumerName, minIdleTime, start, new JedisXAutoClaimParams(), (v)->v, args);
@@ -214,7 +213,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public AutoClaimInfo<byte[], byte[]> xAutoClaim(final byte[] key, final byte[] groupName, final byte[] consumerName,
-	                                                final int minIdleTime, final StreamEntryId start) {
+													final int minIdleTime, final StreamEntryId start) {
 		final CommandArguments args = CommandArguments.create(key).add(groupName, consumerName).add(minIdleTime)
 				.add(start);
 		return xAutoClaim(SafeEncoder.encode(key), SafeEncoder.encode(groupName), SafeEncoder.encode(consumerName),
@@ -223,7 +222,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public AutoClaimInfo<String, String> xAutoClaim(final String key, final String groupName, final String consumerName,
-	                                                final int minIdleTime, final StreamEntryId start, final int count) {
+													final int minIdleTime, final StreamEntryId start, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(groupName, consumerName).add(minIdleTime)
 				.add(start).add(Keyword.Common.COUNT).add(count);
 		return xAutoClaim(key, groupName, consumerName, minIdleTime, start, new JedisXAutoClaimParams(count), (v)->v,
@@ -232,7 +231,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public AutoClaimInfo<byte[], byte[]> xAutoClaim(final byte[] key, final byte[] groupName, final byte[] consumerName,
-	                                                final int minIdleTime, final StreamEntryId start, final int count) {
+													final int minIdleTime, final StreamEntryId start, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(groupName, consumerName).add(minIdleTime)
 				.add(start).add(Keyword.Common.COUNT).add(count);
 		return xAutoClaim(SafeEncoder.encode(key), SafeEncoder.encode(groupName), SafeEncoder.encode(consumerName),
@@ -241,7 +240,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public AutoClaimId xAutoClaimJustId(final String key, final String groupName, final String consumerName,
-	                                    final int minIdleTime, final StreamEntryId start) {
+										final int minIdleTime, final StreamEntryId start) {
 		final CommandArguments args = CommandArguments.create(key).add(groupName, consumerName).add(minIdleTime)
 				.add(start).add("JUSTID");
 		return xAutoClaimJustId(key, groupName, consumerName, minIdleTime, start, new JedisXAutoClaimParams(), args);
@@ -249,7 +248,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public AutoClaimId xAutoClaimJustId(final byte[] key, final byte[] groupName, final byte[] consumerName,
-	                                    final int minIdleTime, final StreamEntryId start) {
+										final int minIdleTime, final StreamEntryId start) {
 		final CommandArguments args = CommandArguments.create(key).add(groupName, consumerName).add(minIdleTime)
 				.add(start).add("JUSTID");
 		return xAutoClaimJustId(SafeEncoder.encode(key), groupName, consumerName, minIdleTime, start,
@@ -258,7 +257,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public AutoClaimId xAutoClaimJustId(final String key, final String groupName, final String consumerName,
-	                                    final int minIdleTime, final StreamEntryId start, final int count) {
+										final int minIdleTime, final StreamEntryId start, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(groupName, consumerName).add(minIdleTime)
 				.add(start).add(Keyword.Common.COUNT).add(count).add("JUSTID");
 		return xAutoClaimJustId(key, groupName, consumerName, minIdleTime, start, new JedisXAutoClaimParams(count),
@@ -267,7 +266,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public AutoClaimId xAutoClaimJustId(final byte[] key, final byte[] groupName, final byte[] consumerName,
-	                                    final int minIdleTime, final StreamEntryId start, final int count) {
+										final int minIdleTime, final StreamEntryId start, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(groupName, consumerName).add(minIdleTime)
 				.add(start).add(Keyword.Common.COUNT).add(count).add("JUSTID");
 		return xAutoClaimJustId(SafeEncoder.encode(key), groupName, consumerName, minIdleTime, start,
@@ -326,7 +325,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntry<String, String>> xClaim(final String key, final String groupName, final String consumerName,
-	                                                final int minIdleTime, final StreamEntryId... ids) {
+													final int minIdleTime, final StreamEntryId... ids) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(consumerName).add(minIdleTime)
 				.add(ids);
 		return xClaim(key, groupName, consumerName, minIdleTime, ids, new XClaimParams(), args);
@@ -334,7 +333,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntry<byte[], byte[]>> xClaim(final byte[] key, final byte[] groupName, final byte[] consumerName,
-	                                                final int minIdleTime, final StreamEntryId... ids) {
+													final int minIdleTime, final StreamEntryId... ids) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(consumerName).add(minIdleTime)
 				.add(ids);
 		return xClaim(SafeEncoder.encode(key), groupName, consumerName, minIdleTime, ids, new XClaimParams(), args);
@@ -342,8 +341,8 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntry<String, String>> xClaim(final String key, final String groupName, final String consumerName,
-	                                                final int minIdleTime, final StreamEntryId[] ids,
-	                                                final XClaimArgument xClaimArgument) {
+													final int minIdleTime, final StreamEntryId[] ids,
+													final XClaimArgument xClaimArgument) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(consumerName).add(minIdleTime)
 				.add(ids).add(xClaimArgument);
 		return xClaim(key, groupName, consumerName, minIdleTime, ids, new JedisXClaimParams(xClaimArgument), args);
@@ -351,8 +350,8 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntry<byte[], byte[]>> xClaim(final byte[] key, final byte[] groupName, final byte[] consumerName,
-	                                                final int minIdleTime, final StreamEntryId[] ids,
-	                                                final XClaimArgument xClaimArgument) {
+													final int minIdleTime, final StreamEntryId[] ids,
+													final XClaimArgument xClaimArgument) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(consumerName).add(minIdleTime)
 				.add(ids).add(xClaimArgument);
 		return xClaim(SafeEncoder.encode(key), groupName, consumerName, minIdleTime, ids,
@@ -361,7 +360,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntryId> xClaimJustId(final String key, final String groupName, final String consumerName,
-	                                        final int minIdleTime, final StreamEntryId... ids) {
+											final int minIdleTime, final StreamEntryId... ids) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(consumerName).add(minIdleTime)
 				.add(ids).add("JUSTID");
 		return xClaimJustId(key, groupName, consumerName, minIdleTime, ids, new XClaimParams(), args);
@@ -369,7 +368,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntryId> xClaimJustId(final byte[] key, final byte[] groupName, final byte[] consumerName,
-	                                        final int minIdleTime, final StreamEntryId... ids) {
+											final int minIdleTime, final StreamEntryId... ids) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(consumerName).add(minIdleTime)
 				.add(ids).add("JUSTID");
 		return xClaimJustId(SafeEncoder.encode(key), groupName, consumerName, minIdleTime, ids, new XClaimParams(),
@@ -378,8 +377,8 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntryId> xClaimJustId(final String key, final String groupName, final String consumerName,
-	                                        final int minIdleTime, final StreamEntryId[] ids,
-	                                        final XClaimArgument xClaimArgument) {
+											final int minIdleTime, final StreamEntryId[] ids,
+											final XClaimArgument xClaimArgument) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(consumerName).add(minIdleTime)
 				.add(ids).add(xClaimArgument).add("JUSTID");
 		return xClaimJustId(key, groupName, consumerName, minIdleTime, ids, new JedisXClaimParams(xClaimArgument),
@@ -388,8 +387,8 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntryId> xClaimJustId(final byte[] key, final byte[] groupName, final byte[] consumerName,
-	                                        final int minIdleTime, final StreamEntryId[] ids,
-	                                        final XClaimArgument xClaimArgument) {
+											final int minIdleTime, final StreamEntryId[] ids,
+											final XClaimArgument xClaimArgument) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(consumerName).add(minIdleTime)
 				.add(ids).add(xClaimArgument).add("JUSTID");
 		return xClaimJustId(SafeEncoder.encode(key), groupName, consumerName, minIdleTime, ids,
@@ -413,7 +412,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntryDeletionResult> xDelEx(final String key, final StreamDeletionPolicy deletionPolicy,
-	                                              final StreamEntryId... ids) {
+												  final StreamEntryId... ids) {
 		final CommandArguments args = CommandArguments.create(key).add(deletionPolicy).add("IDS").add(ids.length)
 				.add(ids);
 		return xDelEx(key, ids, deletionPolicy, args);
@@ -421,7 +420,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntryDeletionResult> xDelEx(final byte[] key, final StreamDeletionPolicy deletionPolicy,
-	                                              final StreamEntryId... ids) {
+												  final StreamEntryId... ids) {
 		final CommandArguments args = CommandArguments.create(key).add(deletionPolicy).add("IDS").add(ids.length)
 				.add(ids);
 		return xDelEx(SafeEncoder.encode(key), ids, deletionPolicy, args);
@@ -441,7 +440,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Status xGroupCreate(final String key, final String groupName, final StreamEntryId id,
-	                           final boolean makeStream) {
+							   final boolean makeStream) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(id)
 				.add(makeStream ? "MKSTREAM" : null);
 		return xGroupCreate(key, groupName, id, makeStream, args);
@@ -449,7 +448,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Status xGroupCreate(final byte[] key, final byte[] groupName, final StreamEntryId id,
-	                           final boolean makeStream) {
+							   final boolean makeStream) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(id)
 				.add(makeStream ? "MKSTREAM" : null);
 		return xGroupCreate(key, groupName, id, makeStream, args);
@@ -457,7 +456,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Status xGroupCreate(final String key, final String groupName, final StreamEntryId id,
-	                           final boolean makeStream, final long entriesRead) {
+							   final boolean makeStream, final long entriesRead) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(id)
 				.add(makeStream ? "MKSTREAM" : null).add("ENTRIESREAD").add(entriesRead);
 		return xGroupCreate(key, groupName, id, makeStream, args);
@@ -465,7 +464,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Status xGroupCreate(final byte[] key, final byte[] groupName, final StreamEntryId id,
-	                           final boolean makeStream, final long entriesRead) {
+							   final boolean makeStream, final long entriesRead) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(id)
 				.add(makeStream ? "MKSTREAM" : null).add("ENTRIESREAD").add(entriesRead);
 		return xGroupCreate(key, groupName, id, makeStream, args);
@@ -473,7 +472,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Status xGroupCreate(final String key, final String groupName, final StreamEntryId id,
-	                           final long entriesRead) {
+							   final long entriesRead) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(id).add("ENTRIESREAD")
 				.add(entriesRead);
 		return xGroupCreate(key, groupName, id, false, args);
@@ -481,7 +480,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Status xGroupCreate(final byte[] key, final byte[] groupName, final StreamEntryId id,
-	                           final long entriesRead) {
+							   final long entriesRead) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(id).add("ENTRIESREAD")
 				.add(entriesRead);
 		return xGroupCreate(key, groupName, id, false, args);
@@ -559,7 +558,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Status xGroupSetId(final String key, final String groupName, final StreamEntryId id,
-	                          final long entriesRead) {
+							  final long entriesRead) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(id).add("ENTRIESREAD")
 				.add(entriesRead);
 		return executeCommand(RedisCommand.XGROUP, RedisSubCommand.XGROUP_SETID, args,
@@ -570,7 +569,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Status xGroupSetId(final byte[] key, final byte[] groupName, final StreamEntryId id,
-	                          final long entriesRead) {
+							  final long entriesRead) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(id).add("ENTRIESREAD")
 				.add(entriesRead);
 		return executeCommand(RedisCommand.XGROUP, RedisSubCommand.XGROUP_SETID, args,
@@ -690,14 +689,14 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamPending> xPending(final String key, final String groupName, final StreamEntryId start,
-	                                    final StreamEntryId end, final int count) {
+										final StreamEntryId end, final int count) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(start, end).add(count);
 		return xPending(key, groupName, new JedisXPendingParams(start, end, count), args);
 	}
 
 	@Override
 	public List<StreamPending> xPending(final byte[] key, final byte[] groupName, final StreamEntryId start,
-	                                    final StreamEntryId end, final int count) {
+										final StreamEntryId end, final int count) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(start, end).add(count);
 		return xPending(SafeEncoder.encode(key), SafeEncoder.encode(groupName),
 				new JedisXPendingParams(start, end, count), args);
@@ -705,7 +704,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamPending> xPending(final String key, final String groupName, final long minIdleTime,
-	                                    final StreamEntryId start, final StreamEntryId end, final int count) {
+										final StreamEntryId start, final StreamEntryId end, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(groupName).add(Keyword.Time.IDLE)
 				.add(minIdleTime)
 				.add(start, end).add(count);
@@ -714,7 +713,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamPending> xPending(final byte[] key, final byte[] groupName, final long minIdleTime,
-	                                    final StreamEntryId start, final StreamEntryId end, final int count) {
+										final StreamEntryId start, final StreamEntryId end, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(groupName).add(Keyword.Time.IDLE)
 				.add(minIdleTime)
 				.add(start, end).add(count);
@@ -724,7 +723,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamPending> xPending(final String key, final String groupName, final StreamEntryId start,
-	                                    final StreamEntryId end, final int count, final String consumerName) {
+										final StreamEntryId end, final int count, final String consumerName) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(start, end).add(count)
 				.add(consumerName);
 		return xPending(key, groupName, new JedisXPendingParams(start, end, count, consumerName), args);
@@ -732,7 +731,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamPending> xPending(final byte[] key, final byte[] groupName, final StreamEntryId start,
-	                                    final StreamEntryId end, final int count, final byte[] consumerName) {
+										final StreamEntryId end, final int count, final byte[] consumerName) {
 		final CommandArguments args = CommandArguments.create(key, groupName).add(start, end).add(count)
 				.add(consumerName);
 		return xPending(SafeEncoder.encode(key), SafeEncoder.encode(groupName),
@@ -741,8 +740,8 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamPending> xPending(final String key, final String groupName, final long minIdleTime,
-	                                    final StreamEntryId start, final StreamEntryId end, final int count,
-	                                    final String consumerName) {
+										final StreamEntryId start, final StreamEntryId end, final int count,
+										final String consumerName) {
 		final CommandArguments args = CommandArguments.create(key).add(groupName).add(Keyword.Time.IDLE)
 				.add(minIdleTime)
 				.add(start, end).add(count).add(consumerName);
@@ -751,8 +750,8 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamPending> xPending(final byte[] key, final byte[] groupName, final long minIdleTime,
-	                                    final StreamEntryId start, final StreamEntryId end, final int count,
-	                                    final byte[] consumerName) {
+										final StreamEntryId start, final StreamEntryId end, final int count,
+										final byte[] consumerName) {
 		final CommandArguments args = CommandArguments.create(key).add(groupName).add(Keyword.Time.IDLE)
 				.add(minIdleTime)
 				.add(start, end).add(count).add(consumerName);
@@ -762,7 +761,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntry<String, String>> xRange(final String key, final StreamEntryId start,
-	                                                final StreamEntryId end) {
+													final StreamEntryId end) {
 		final CommandArguments args = CommandArguments.create(key).add(start, end);
 		return executeCommand(RedisCommand.XRANGE, args,
 				(cmd)->cmd.xrange(key, new JedisStreamEntryID(start), new JedisStreamEntryID(end)),
@@ -773,7 +772,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntry<byte[], byte[]>> xRange(final byte[] key, final StreamEntryId start,
-	                                                final StreamEntryId end) {
+													final StreamEntryId end) {
 		final CommandArguments args = CommandArguments.create(key).add(start, end);
 		return executeCommand(RedisCommand.XRANGE, args,
 				(cmd)->cmd.xrange(SafeEncoder.encode(key), new JedisStreamEntryID(start), new JedisStreamEntryID(end)),
@@ -784,7 +783,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntry<String, String>> xRange(final String key, final StreamEntryId start,
-	                                                final StreamEntryId end, final int count) {
+													final StreamEntryId end, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(start, end).add(Keyword.Common.COUNT).add(count);
 		return executeCommand(RedisCommand.XRANGE, args,
 				(cmd)->cmd.xrange(key, new JedisStreamEntryID(start), new JedisStreamEntryID(end), count),
@@ -795,7 +794,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntry<byte[], byte[]>> xRange(final byte[] key, final StreamEntryId start,
-	                                                final StreamEntryId end, final int count) {
+													final StreamEntryId end, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(start, end).add(Keyword.Common.COUNT).add(count);
 		return executeCommand(RedisCommand.XRANGE, args,
 				(cmd)->cmd.xrange(SafeEncoder.encode(key), new JedisStreamEntryID(start), new JedisStreamEntryID(end),
@@ -828,7 +827,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<XReadInfo<String, String>> xRead(final Map<String, StreamEntryId> streams, final long block,
-	                                             final int count) {
+												 final int count) {
 		final CommandArguments args = CommandArguments.create(Keyword.Common.COUNT).add(streams).add("BLOCK").add(block)
 				.add("STREAMS").add(streams);
 		return xRead(streams, new JedisXReadParams(block, count), args);
@@ -836,22 +835,22 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<XReadGroupInfo<String, String>> xReadGroup(final String groupName, final String consumerName,
-	                                                       final Map<String, StreamEntryId> streams) {
+														   final Map<String, StreamEntryId> streams) {
 		final CommandArguments args = CommandArguments.create(groupName, consumerName).add("STREAMS").add(streams);
 		return xReadGroup(groupName, consumerName, streams, new JedisXReadGroupParams(), args);
 	}
 
 	@Override
 	public List<XReadGroupInfo<byte[], byte[]>> xReadGroup(final byte[] groupName, final byte[] consumerName,
-	                                                       final Map<byte[], StreamEntryId> streams) {
+														   final Map<byte[], StreamEntryId> streams) {
 		final CommandArguments args = CommandArguments.create(groupName, consumerName).add("STREAMS").add(streams);
 		return xReadGroup(groupName, consumerName, streams, new JedisXReadGroupParams(), args);
 	}
 
 	@Override
 	public List<XReadGroupInfo<String, String>> xReadGroup(final String groupName, final String consumerName,
-	                                                       final XReadGroupArgument xReadGroupArgument,
-	                                                       final Map<String, StreamEntryId> streams) {
+														   final XReadGroupArgument xReadGroupArgument,
+														   final Map<String, StreamEntryId> streams) {
 		final CommandArguments args = CommandArguments.create(groupName, consumerName).add(xReadGroupArgument)
 				.add("STREAMS").add(streams);
 		return xReadGroup(groupName, consumerName, streams, new JedisXReadGroupParams(xReadGroupArgument), args);
@@ -859,8 +858,8 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<XReadGroupInfo<byte[], byte[]>> xReadGroup(final byte[] groupName, final byte[] consumerName,
-	                                                       final XReadGroupArgument xReadGroupArgument,
-	                                                       final Map<byte[], StreamEntryId> streams) {
+														   final XReadGroupArgument xReadGroupArgument,
+														   final Map<byte[], StreamEntryId> streams) {
 		final CommandArguments args = CommandArguments.create(groupName, consumerName).add(xReadGroupArgument)
 				.add("STREAMS").add(streams);
 		return xReadGroup(groupName, consumerName, streams, new JedisXReadGroupParams(xReadGroupArgument), args);
@@ -868,8 +867,8 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<XReadGroupInfo<String, String>> xReadGroup(final String groupName, final String consumerName,
-	                                                       final XReadGroupArgument xReadGroupArgument,
-	                                                       final Map<String, StreamEntryId> streams, final int count) {
+														   final XReadGroupArgument xReadGroupArgument,
+														   final Map<String, StreamEntryId> streams, final int count) {
 		final CommandArguments args = CommandArguments.create(groupName, consumerName).add(Keyword.Common.COUNT)
 				.add(count)
 				.add(xReadGroupArgument).add("STREAMS").add(streams);
@@ -878,8 +877,8 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<XReadGroupInfo<byte[], byte[]>> xReadGroup(final byte[] groupName, final byte[] consumerName,
-	                                                       final XReadGroupArgument xReadGroupArgument,
-	                                                       final Map<byte[], StreamEntryId> streams, final int count) {
+														   final XReadGroupArgument xReadGroupArgument,
+														   final Map<byte[], StreamEntryId> streams, final int count) {
 		final CommandArguments args = CommandArguments.create(groupName, consumerName).add(Keyword.Common.COUNT)
 				.add(count).add(xReadGroupArgument).add("STREAMS").add(streams);
 		return xReadGroup(groupName, consumerName, streams, new JedisXReadGroupParams(xReadGroupArgument, count), args);
@@ -887,7 +886,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<XReadGroupInfo<String, String>> xReadGroup(final String groupName, final String consumerName,
-	                                                       final Map<String, StreamEntryId> streams, final int count) {
+														   final Map<String, StreamEntryId> streams, final int count) {
 		final CommandArguments args = CommandArguments.create(groupName, consumerName).add(Keyword.Common.COUNT)
 				.add(count).add("STREAMS").add(streams);
 		return xReadGroup(groupName, consumerName, streams, new JedisXReadGroupParams(count), args);
@@ -895,7 +894,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<XReadGroupInfo<byte[], byte[]>> xReadGroup(final byte[] groupName, final byte[] consumerName,
-	                                                       final Map<byte[], StreamEntryId> streams, final int count) {
+														   final Map<byte[], StreamEntryId> streams, final int count) {
 		final CommandArguments args = CommandArguments.create(groupName, consumerName).add(Keyword.Common.COUNT)
 				.add(count).add("STREAMS").add(streams);
 		return xReadGroup(groupName, consumerName, streams, new JedisXReadGroupParams(count), args);
@@ -903,7 +902,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntry<String, String>> xRevRange(final String key, final StreamEntryId end,
-	                                                   final StreamEntryId start) {
+													   final StreamEntryId start) {
 		final CommandArguments args = CommandArguments.create(key).add(end, start);
 		return executeCommand(RedisCommand.XREVRANGE, args,
 				(cmd)->cmd.xrevrange(key, new JedisStreamEntryID(end), new JedisStreamEntryID(start)),
@@ -914,7 +913,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntry<byte[], byte[]>> xRevRange(final byte[] key, final StreamEntryId end,
-	                                                   final StreamEntryId start) {
+													   final StreamEntryId start) {
 		final CommandArguments args = CommandArguments.create(key).add(end, start);
 		return executeCommand(RedisCommand.XREVRANGE, args,
 				(cmd)->cmd.xrevrange(SafeEncoder.encode(key), new JedisStreamEntryID(end),
@@ -928,7 +927,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntry<String, String>> xRevRange(final String key, final StreamEntryId end,
-	                                                   final StreamEntryId start, final int count) {
+													   final StreamEntryId start, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(end, start).add(Keyword.Common.COUNT).add(count);
 		return executeCommand(RedisCommand.XREVRANGE, args,
 				(cmd)->cmd.xrevrange(key, new JedisStreamEntryID(end), new JedisStreamEntryID(start), count),
@@ -939,7 +938,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public List<StreamEntry<byte[], byte[]>> xRevRange(final byte[] key, final StreamEntryId end,
-	                                                   final StreamEntryId start, final int count) {
+													   final StreamEntryId start, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(end, start).add(Keyword.Common.COUNT).add(count);
 		return executeCommand(RedisCommand.XREVRANGE, args,
 				(cmd)->cmd.xrevrange(SafeEncoder.encode(key), new JedisStreamEntryID(end),
@@ -977,7 +976,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Status xSetId(final String key, final StreamEntryId lastId, final long entriesAdded,
-	                     final StreamEntryId maxDeletedId) {
+						 final StreamEntryId maxDeletedId) {
 		final CommandArguments args = CommandArguments.create(key).add(lastId).add("ENTRIESADDED").add(entriesAdded)
 				.create("MAXDELETEDID").add(maxDeletedId);
 		return executeCommand(RedisCommand.XSETID, args);
@@ -985,7 +984,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Status xSetId(final byte[] key, final StreamEntryId lastId, final long entriesAdded,
-	                     final StreamEntryId maxDeletedId) {
+						 final StreamEntryId maxDeletedId) {
 		final CommandArguments args = CommandArguments.create(key).add(lastId).add("ENTRIESADDED").add(entriesAdded)
 				.create("MAXDELETEDID").add(maxDeletedId);
 		return executeCommand(RedisCommand.XSETID, args);
@@ -1017,7 +1016,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Long xTrim(final String key, final ApproximateExactTrimming approximateExactTrimming,
-	                  final MaxLenMinId<?> maxLenMinId) {
+					  final MaxLenMinId<?> maxLenMinId) {
 		final CommandArguments args = CommandArguments.create(key).add(maxLenMinId.getType())
 				.add(approximateExactTrimming).add(maxLenMinId.getThreshold().toString());
 		return xTrim(key, new JedisXTrimParams(maxLenMinId, approximateExactTrimming), args);
@@ -1025,7 +1024,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Long xTrim(final byte[] key, final ApproximateExactTrimming approximateExactTrimming,
-	                  final MaxLenMinId<?> maxLenMinId) {
+					  final MaxLenMinId<?> maxLenMinId) {
 		final CommandArguments args = CommandArguments.create(key).add(maxLenMinId.getType())
 				.add(approximateExactTrimming).add(maxLenMinId.getThreshold().toString());
 		return xTrim(key, new JedisXTrimParams(maxLenMinId, approximateExactTrimming), args);
@@ -1033,7 +1032,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Long xTrim(final String key, final ApproximateExactTrimming approximateExactTrimming,
-	                  final MaxLenMinId<?> maxLenMinId, final StreamDeletionPolicy deletionPolicy) {
+					  final MaxLenMinId<?> maxLenMinId, final StreamDeletionPolicy deletionPolicy) {
 		final CommandArguments args = CommandArguments.create(key).add(maxLenMinId.getType())
 				.add(approximateExactTrimming).add(maxLenMinId.getThreshold().toString()).add(deletionPolicy);
 		return xTrim(key,
@@ -1042,7 +1041,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Long xTrim(final byte[] key, final ApproximateExactTrimming approximateExactTrimming,
-	                  final MaxLenMinId<?> maxLenMinId, final StreamDeletionPolicy deletionPolicy) {
+					  final MaxLenMinId<?> maxLenMinId, final StreamDeletionPolicy deletionPolicy) {
 		final CommandArguments args = CommandArguments.create(key).add(maxLenMinId.getType())
 				.add(approximateExactTrimming).add(maxLenMinId.getThreshold().toString()).add(deletionPolicy);
 		return xTrim(key,
@@ -1077,7 +1076,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Long xTrim(final String key, final ApproximateExactTrimming approximateExactTrimming,
-	                  final MaxLenMinId<?> maxLenMinId, final int count) {
+					  final MaxLenMinId<?> maxLenMinId, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(maxLenMinId.getType())
 				.add(approximateExactTrimming).add(maxLenMinId.getThreshold().toString()).add(Keyword.Common.LIMIT)
 				.add(count);
@@ -1086,7 +1085,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Long xTrim(final byte[] key, final ApproximateExactTrimming approximateExactTrimming,
-	                  final MaxLenMinId<?> maxLenMinId, final int count) {
+					  final MaxLenMinId<?> maxLenMinId, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(maxLenMinId.getType())
 				.add(approximateExactTrimming).add(maxLenMinId.getThreshold().toString()).add(Keyword.Common.LIMIT)
 				.add(count);
@@ -1095,7 +1094,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Long xTrim(final String key, final ApproximateExactTrimming approximateExactTrimming,
-	                  final MaxLenMinId<?> maxLenMinId, final StreamDeletionPolicy deletionPolicy, final int count) {
+					  final MaxLenMinId<?> maxLenMinId, final StreamDeletionPolicy deletionPolicy, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(maxLenMinId.getType())
 				.add(approximateExactTrimming).add(maxLenMinId.getThreshold().toString()).add(deletionPolicy)
 				.add(Keyword.Common.LIMIT).add(count);
@@ -1104,7 +1103,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Long xTrim(final byte[] key, final ApproximateExactTrimming approximateExactTrimming,
-	                  final MaxLenMinId<?> maxLenMinId, final StreamDeletionPolicy deletionPolicy, final int count) {
+					  final MaxLenMinId<?> maxLenMinId, final StreamDeletionPolicy deletionPolicy, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(maxLenMinId.getType())
 				.add(approximateExactTrimming).add(maxLenMinId.getThreshold().toString()).add(deletionPolicy)
 				.add(Keyword.Common.LIMIT).add(count);
@@ -1113,7 +1112,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Long xTrim(final String key, final MaxLenMinId<?> maxLenMinId, final StreamDeletionPolicy deletionPolicy,
-	                  final int count) {
+					  final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(maxLenMinId).add(deletionPolicy)
 				.add(Keyword.Common.LIMIT).add(count);
 		return xTrim(key, new JedisXTrimParams(maxLenMinId, count).deletionPolicy(deletionPolicy), args);
@@ -1121,7 +1120,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 
 	@Override
 	public Long xTrim(final byte[] key, final MaxLenMinId<?> maxLenMinId, final StreamDeletionPolicy deletionPolicy,
-	                  final int count) {
+					  final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(maxLenMinId).add(deletionPolicy)
 				.add(Keyword.Common.LIMIT).add(count);
 		return xTrim(key, new JedisXTrimParams(maxLenMinId, count).deletionPolicy(deletionPolicy), args);
@@ -1138,14 +1137,14 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	}
 
 	private StreamEntryId xAdd(final String key, final StreamEntryId id, final Map<String, String> hash,
-	                           final CommandArguments args) {
+							   final CommandArguments args) {
 		return executeCommand(RedisCommand.XADD, args, (cmd)->cmd.xadd(key, new JedisStreamEntryID(id), hash),
 				(cmd)->cmd.xadd(key, new JedisStreamEntryID(id), hash),
 				(cmd)->cmd.xadd(key, new JedisStreamEntryID(id), hash), new StreamEntryIDConverter());
 	}
 
 	private StreamEntryId xAdd(final String key, final StreamEntryId id, final Map<String, String> hash,
-	                           final XAddArgument xAddArgument, final CommandArguments args) {
+							   final XAddArgument xAddArgument, final CommandArguments args) {
 		return executeCommand(RedisCommand.XADD, args,
 				(cmd)->cmd.xadd(key, new JedisXAddParams(xAddArgument, id), hash),
 				(cmd)->cmd.xadd(key, new JedisXAddParams(xAddArgument, id), hash),
@@ -1153,9 +1152,9 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	}
 
 	private <T> AutoClaimInfo<T, T> xAutoClaim(final String key, final String groupName, final String consumerName,
-	                                           final int minIdleTime, final StreamEntryId start,
-	                                           final XAutoClaimParams xAutoClaimParams,
-	                                           final Converter<String, T> converter, final CommandArguments args) {
+											   final int minIdleTime, final StreamEntryId start,
+											   final XAutoClaimParams xAutoClaimParams,
+											   final Converter<String, T> converter, final CommandArguments args) {
 		return executeCommand(RedisCommand.XAUTOCLAIM, args,
 				(cmd)->cmd.xautoclaim(key, groupName, consumerName, minIdleTime, new JedisStreamEntryID(start),
 						xAutoClaimParams),
@@ -1166,8 +1165,8 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	}
 
 	private AutoClaimId xAutoClaimJustId(final String key, final String groupName, final String consumerName,
-	                                     final int minIdleTime, final StreamEntryId start,
-	                                     final XAutoClaimParams xAutoClaimParams, final CommandArguments args) {
+										 final int minIdleTime, final StreamEntryId start,
+										 final XAutoClaimParams xAutoClaimParams, final CommandArguments args) {
 		return executeCommand(RedisCommand.XAUTOCLAIM, args,
 				(cmd)->cmd.xautoclaimJustId(key, groupName, consumerName, minIdleTime, new JedisStreamEntryID(start),
 						xAutoClaimParams),
@@ -1178,16 +1177,16 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	}
 
 	private AutoClaimId xAutoClaimJustId(final String key, final byte[] groupName, final byte[] consumerName,
-	                                     final int minIdleTime, final StreamEntryId start,
-	                                     final XAutoClaimParams xAutoClaimParams, final CommandArguments args) {
+										 final int minIdleTime, final StreamEntryId start,
+										 final XAutoClaimParams xAutoClaimParams, final CommandArguments args) {
 		return xAutoClaimJustId(key, SafeEncoder.encode(groupName), SafeEncoder.encode(consumerName), minIdleTime,
 				start, xAutoClaimParams, args);
 	}
 
 	private List<StreamEntry<String, String>> xClaim(final String key, final String groupName,
-	                                                 final String consumerName, final int minIdleTime,
-	                                                 final StreamEntryId[] ids, final XClaimParams xClaimParams,
-	                                                 final CommandArguments args) {
+													 final String consumerName, final int minIdleTime,
+													 final StreamEntryId[] ids, final XClaimParams xClaimParams,
+													 final CommandArguments args) {
 		return executeCommand(RedisCommand.XCLAIM, args,
 				(cmd)->cmd.xclaim(key, groupName, consumerName, minIdleTime, xClaimParams, streamEntryIds(ids)),
 				(cmd)->cmd.xclaim(key, groupName, consumerName, minIdleTime, xClaimParams, streamEntryIds(ids)),
@@ -1196,9 +1195,9 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	}
 
 	private List<StreamEntry<byte[], byte[]>> xClaim(final String key, final byte[] groupName,
-	                                                 final byte[] consumerName, final int minIdleTime,
-	                                                 final StreamEntryId[] ids, final XClaimParams xClaimParams,
-	                                                 final CommandArguments args) {
+													 final byte[] consumerName, final int minIdleTime,
+													 final StreamEntryId[] ids, final XClaimParams xClaimParams,
+													 final CommandArguments args) {
 		return executeCommand(RedisCommand.XCLAIM, args,
 				(cmd)->cmd.xclaim(key, SafeEncoder.encode(groupName), SafeEncoder.encode(consumerName), minIdleTime,
 						xClaimParams, streamEntryIds(ids)),
@@ -1210,8 +1209,8 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	}
 
 	private List<StreamEntryId> xClaimJustId(final String key, final String groupName, final String consumerName,
-	                                         final int minIdleTime, final StreamEntryId[] ids,
-	                                         final XClaimParams xClaimParams, final CommandArguments args) {
+											 final int minIdleTime, final StreamEntryId[] ids,
+											 final XClaimParams xClaimParams, final CommandArguments args) {
 		return executeCommand(RedisCommand.XCLAIM, args,
 				(cmd)->cmd.xclaimJustId(key, groupName, consumerName, minIdleTime, xClaimParams, streamEntryIds(ids)),
 				(cmd)->cmd.xclaimJustId(key, groupName, consumerName, minIdleTime, xClaimParams, streamEntryIds(ids)),
@@ -1220,15 +1219,15 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	}
 
 	private List<StreamEntryId> xClaimJustId(final String key, final byte[] groupName, final byte[] consumerName,
-	                                         final int minIdleTime, final StreamEntryId[] ids,
-	                                         final XClaimParams xClaimParams, final CommandArguments args) {
+											 final int minIdleTime, final StreamEntryId[] ids,
+											 final XClaimParams xClaimParams, final CommandArguments args) {
 		return xClaimJustId(key, SafeEncoder.encode(groupName), SafeEncoder.encode(consumerName), minIdleTime, ids,
 				xClaimParams, args);
 	}
 
 	private List<StreamEntryDeletionResult> xDelEx(final String key, final StreamEntryId[] ids,
-	                                               final StreamDeletionPolicy deletionPolicy,
-	                                               final CommandArguments args) {
+												   final StreamDeletionPolicy deletionPolicy,
+												   final CommandArguments args) {
 		final StreamDeletionPolicyConverter streamDeletionPolicyConverter = new StreamDeletionPolicyConverter();
 		return executeCommand(RedisCommand.XDELEX, args,
 				(cmd)->cmd.xdelex(key, streamDeletionPolicyConverter.convert(deletionPolicy), streamEntryIds(ids)),
@@ -1238,7 +1237,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	}
 
 	private Status xGroupCreate(final String key, final String groupName, final StreamEntryId id,
-	                            final boolean makeStream, final CommandArguments args) {
+								final boolean makeStream, final CommandArguments args) {
 		return executeCommand(RedisCommand.XGROUP, RedisSubCommand.XGROUP_CREATE, args,
 				(cmd)->cmd.xgroupCreate(key, groupName, new JedisStreamEntryID(id), makeStream),
 				(cmd)->cmd.xgroupCreate(key, groupName, new JedisStreamEntryID(id), makeStream),
@@ -1247,7 +1246,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	}
 
 	private Status xGroupCreate(final byte[] key, final byte[] groupName, final StreamEntryId id,
-	                            final boolean makeStream, final CommandArguments args) {
+								final boolean makeStream, final CommandArguments args) {
 		return executeCommand(RedisCommand.XGROUP, RedisSubCommand.XGROUP_CREATE, args,
 				(cmd)->cmd.xgroupCreate(key, groupName, id.getRaw(), makeStream),
 				(cmd)->cmd.xgroupCreate(key, groupName, id.getRaw(), makeStream),
@@ -1267,7 +1266,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	}
 
 	private List<StreamPending> xPending(final String key, final String groupName, final XPendingParams xPendingParams,
-	                                     final CommandArguments args) {
+										 final CommandArguments args) {
 		return executeCommand(RedisCommand.XPENDING, args, (cmd)->cmd.xpending(key, groupName, xPendingParams),
 				(cmd)->cmd.xpending(key, groupName, xPendingParams),
 				(cmd)->cmd.xpending(key, groupName, xPendingParams),
@@ -1275,7 +1274,7 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	}
 
 	private List<XReadInfo<String, String>> xRead(final Map<String, StreamEntryId> streams,
-	                                              final XReadParams xReadParams, final CommandArguments args) {
+												  final XReadParams xReadParams, final CommandArguments args) {
 		final MapConverter<String, StreamEntryId, String, StreamEntryID> mapConverter = new MapConverter<>((k)->k,
 				new StreamEntryIdConverter());
 		return executeCommand(RedisCommand.XREAD, args, (cmd)->cmd.xread(xReadParams, mapConverter.convert(streams)),
@@ -1285,9 +1284,9 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	}
 
 	private List<XReadGroupInfo<String, String>> xReadGroup(final String groupName, final String consumerName,
-	                                                        final Map<String, StreamEntryId> streams,
-	                                                        final XReadGroupParams xReadGroupParams,
-	                                                        final CommandArguments args) {
+															final Map<String, StreamEntryId> streams,
+															final XReadGroupParams xReadGroupParams,
+															final CommandArguments args) {
 		final MapConverter<String, StreamEntryId, String, StreamEntryID> mapConverter = new MapConverter<>((k)->k,
 				new StreamEntryIdConverter());
 		return xReadGroup(groupName, consumerName, mapConverter.convert(streams), xReadGroupParams, (k)->k, (v)->v,
@@ -1295,9 +1294,9 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	}
 
 	private List<XReadGroupInfo<byte[], byte[]>> xReadGroup(final byte[] groupName, final byte[] consumerName,
-	                                                        final Map<byte[], StreamEntryId> streams,
-	                                                        final XReadGroupParams xReadGroupParams,
-	                                                        final CommandArguments args) {
+															final Map<byte[], StreamEntryId> streams,
+															final XReadGroupParams xReadGroupParams,
+															final CommandArguments args) {
 		final MapConverter<byte[], StreamEntryId, String, StreamEntryID> mapConverter = new MapConverter<>(
 				SafeEncoder::encode, new StreamEntryIdConverter());
 		return xReadGroup(SafeEncoder.encode(groupName), SafeEncoder.encode(consumerName),
@@ -1305,11 +1304,11 @@ public final class JedisStreamCommands extends AbstractJedisRedisCommands implem
 	}
 
 	private <K, V> List<XReadGroupInfo<K, V>> xReadGroup(final String groupName, final String consumerName,
-	                                                     final Map<String, StreamEntryID> streams,
-	                                                     final XReadGroupParams xReadGroupParams,
-	                                                     final Converter<String, K> keyConverter,
-	                                                     final Converter<String, V> valueConverter,
-	                                                     final CommandArguments args) {
+														 final Map<String, StreamEntryID> streams,
+														 final XReadGroupParams xReadGroupParams,
+														 final Converter<String, K> keyConverter,
+														 final Converter<String, V> valueConverter,
+														 final CommandArguments args) {
 		return executeCommand(RedisCommand.XREADGROUP, args,
 				(cmd)->cmd.xreadGroup(groupName, consumerName, xReadGroupParams, streams),
 				(cmd)->cmd.xreadGroup(groupName, consumerName, xReadGroupParams, streams),

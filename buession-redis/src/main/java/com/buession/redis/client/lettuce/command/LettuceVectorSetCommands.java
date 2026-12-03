@@ -188,7 +188,7 @@ public final class LettuceVectorSetCommands extends AbstractLettuceRedisCommands
 		return executeCommand(RedisCommand.VLINKS, args,
 				(cmd)->cmd.vlinks(SafeEncoder.encode(key), SafeEncoder.encode(element)),
 				(cmd)->cmd.vlinks(SafeEncoder.encode(key), SafeEncoder.encode(element)),
-				Converters.binaryListStringListConverter());
+				Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -232,7 +232,7 @@ public final class LettuceVectorSetCommands extends AbstractLettuceRedisCommands
 	public List<String> vRandMember(final String key, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(count);
 		return executeCommand(RedisCommand.VRANDMEMBER, args, (cmd)->cmd.vrandmember(SafeEncoder.encode(key), count),
-				(cmd)->cmd.vrandmember(SafeEncoder.encode(key), count), Converters.binaryListStringListConverter());
+				(cmd)->cmd.vrandmember(SafeEncoder.encode(key), count), Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -303,7 +303,7 @@ public final class LettuceVectorSetCommands extends AbstractLettuceRedisCommands
 	public List<String> vSim(final String key, final double... vectors) {
 		final CommandArguments args = CommandArguments.create(key).add(vectors);
 		return executeCommand(RedisCommand.VSIM, args, (cmd)->cmd.vsim(SafeEncoder.encode(key), vectors(vectors)),
-				(cmd)->cmd.vsim(SafeEncoder.encode(key), vectors(vectors)), Converters.binaryListStringListConverter());
+				(cmd)->cmd.vsim(SafeEncoder.encode(key), vectors(vectors)), Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -319,7 +319,7 @@ public final class LettuceVectorSetCommands extends AbstractLettuceRedisCommands
 		return executeCommand(RedisCommand.VSIM, args,
 				(cmd)->cmd.vsim(SafeEncoder.encode(key), SafeEncoder.encode(element)),
 				(cmd)->cmd.vsim(SafeEncoder.encode(key), SafeEncoder.encode(element)),
-				Converters.binaryListStringListConverter());
+				Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -671,7 +671,7 @@ public final class LettuceVectorSetCommands extends AbstractLettuceRedisCommands
 	private List<String> vStringSim(final byte[] key, final double[] vectors, final VSimArgs vSimArgs,
 	                                final CommandArguments args) {
 		return executeCommand(RedisCommand.VSIM, args, (cmd)->cmd.vsim(key, vSimArgs, vectors(vectors)),
-				(cmd)->cmd.vsim(key, vSimArgs, vectors(vectors)), Converters.binaryListStringListConverter());
+				(cmd)->cmd.vsim(key, vSimArgs, vectors(vectors)), Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	private List<byte[]> vBinarySim(final byte[] key, final double[] vectors, final VSimArgs vSimArgs,
@@ -684,7 +684,7 @@ public final class LettuceVectorSetCommands extends AbstractLettuceRedisCommands
 	                          final CommandArguments args) {
 		return executeCommand(RedisCommand.VSIM, args, (cmd)->cmd.vsim(key, vSimArgs, SafeEncoder.encode(element)),
 				(cmd)->cmd.vsim(key, vSimArgs, SafeEncoder.encode(element)),
-				Converters.binaryListStringListConverter());
+				Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	private List<byte[]> vSim(final byte[] key, final byte[] element, final VSimArgs vSimArgs,

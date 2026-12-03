@@ -21,6 +21,7 @@ Buession Framework Changelog
 ### ⏪ 优化
 
 - 优化 redis 连接关闭
+- Redis 通用转换器优化
 
 ### 🐞 Bug 修复
 

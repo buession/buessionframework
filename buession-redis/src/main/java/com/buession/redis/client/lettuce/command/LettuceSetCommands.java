@@ -86,7 +86,7 @@ public final class LettuceSetCommands extends AbstractLettuceRedisCommands imple
 	public Set<String> sDiff(final String... keys) {
 		final CommandArguments args = CommandArguments.create(keys);
 		return executeCommand(RedisCommand.SDIFF, args, (cmd)->cmd.sdiff(SafeEncoder.encode(keys)),
-				(cmd)->cmd.sdiff(SafeEncoder.encode(keys)), Converters.binarySetStringSetConverter());
+				(cmd)->cmd.sdiff(SafeEncoder.encode(keys)), Converters.BINARY_SET_STRING_SET_CONVERTER);
 	}
 
 	@Override
@@ -115,7 +115,7 @@ public final class LettuceSetCommands extends AbstractLettuceRedisCommands imple
 	public Set<String> sInter(final String... keys) {
 		final CommandArguments args = CommandArguments.create(keys);
 		return executeCommand(RedisCommand.SINTER, args, (cmd)->cmd.sinter(SafeEncoder.encode(keys)),
-				(cmd)->cmd.sinter(SafeEncoder.encode(keys)), Converters.binarySetStringSetConverter());
+				(cmd)->cmd.sinter(SafeEncoder.encode(keys)), Converters.BINARY_SET_STRING_SET_CONVERTER);
 	}
 
 	@Override
@@ -189,7 +189,7 @@ public final class LettuceSetCommands extends AbstractLettuceRedisCommands imple
 	public Set<String> sMembers(final String key) {
 		final CommandArguments args = CommandArguments.create(key);
 		return executeCommand(RedisCommand.SMEMBERS, args, (cmd)->cmd.smembers(SafeEncoder.encode(key)),
-				(cmd)->cmd.smembers(SafeEncoder.encode(key)), Converters.binarySetStringSetConverter());
+				(cmd)->cmd.smembers(SafeEncoder.encode(key)), Converters.BINARY_SET_STRING_SET_CONVERTER);
 	}
 
 	@Override
@@ -247,7 +247,7 @@ public final class LettuceSetCommands extends AbstractLettuceRedisCommands imple
 	public Set<String> sPop(final String key, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(count);
 		return executeCommand(RedisCommand.SPOP, args, (cmd)->cmd.spop(SafeEncoder.encode(key), count),
-				(cmd)->cmd.spop(SafeEncoder.encode(key), count), Converters.binarySetStringSetConverter());
+				(cmd)->cmd.spop(SafeEncoder.encode(key), count), Converters.BINARY_SET_STRING_SET_CONVERTER);
 	}
 
 	@Override
@@ -275,7 +275,7 @@ public final class LettuceSetCommands extends AbstractLettuceRedisCommands imple
 	public List<String> sRandMember(final String key, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(count);
 		return executeCommand(RedisCommand.SRANDMEMBER, args, (cmd)->cmd.srandmember(SafeEncoder.encode(key), count),
-				(cmd)->cmd.srandmember(SafeEncoder.encode(key), count), Converters.binaryListStringListConverter());
+				(cmd)->cmd.srandmember(SafeEncoder.encode(key), count), Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -359,7 +359,7 @@ public final class LettuceSetCommands extends AbstractLettuceRedisCommands imple
 	public Set<String> sUnion(final String... keys) {
 		final CommandArguments args = CommandArguments.create(keys);
 		return executeCommand(RedisCommand.SUNION, args, (cmd)->cmd.sunion(SafeEncoder.encode(keys)),
-				(cmd)->cmd.sunion(SafeEncoder.encode(keys)), Converters.binarySetStringSetConverter());
+				(cmd)->cmd.sunion(SafeEncoder.encode(keys)), Converters.BINARY_SET_STRING_SET_CONVERTER);
 	}
 
 	@Override
