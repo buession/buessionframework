@@ -33,10 +33,10 @@ import com.buession.core.converter.Converter;
  * @since 4.0.0
  */
 public final class SuggestionConverter
-		implements Converter<io.lettuce.core.search.Suggestion<byte[]>, com.buession.redis.core.Suggestion> {
+		implements Converter<io.lettuce.core.search.Suggestion, com.buession.redis.core.Suggestion> {
 
 	@Override
-	public com.buession.redis.core.Suggestion convert(final io.lettuce.core.search.Suggestion<byte[]> source) {
+	public com.buession.redis.core.Suggestion convert(final io.lettuce.core.search.Suggestion source) {
 		return source == null ? null : new com.buession.redis.core.Suggestion(source.getValue(), source.getScore(),
 				source.getPayload());
 	}

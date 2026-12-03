@@ -32,15 +32,10 @@ import java.util.Optional;
 /**
  * Lettuce {@link SugGetArgs} 扩展
  *
- * @param <K>
- * 		Key 类型
- * @param <V>
- * 		值类型
- *
  * @author Yong.Teng
  * @since 4.0.0
  */
-public final class LettuceSugGetArgs<K, V> extends SugGetArgs<K, V> {
+public final class LettuceSugGetArgs extends SugGetArgs {
 
 	/**
 	 * 构造函数

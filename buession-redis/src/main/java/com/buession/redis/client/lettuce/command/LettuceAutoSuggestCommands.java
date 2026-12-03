@@ -57,108 +57,91 @@ public final class LettuceAutoSuggestCommands extends AbstractLettuceRedisComman
 	public Long ftSugAdd(final String key, final String value, final double score) {
 		final CommandArguments args = CommandArguments.create(key, value).add(score);
 		return executeCommand(RedisCommand.FT_SUGADD, args,
-				(cmd)->cmd.ftSugadd(SafeEncoder.encode(key), SafeEncoder.encode(value), score),
-				(cmd)->cmd.ftSugadd(SafeEncoder.encode(key), SafeEncoder.encode(value), score));
+				(cmd)->cmd.ftSugadd(SafeEncoder.encode(key), value, score),
+				(cmd)->cmd.ftSugadd(SafeEncoder.encode(key), value, score));
 	}
 
 	@Override
 	public Long ftSugAdd(final byte[] key, final byte[] value, final double score) {
 		final CommandArguments args = CommandArguments.create(key, value).add(score);
-		return executeCommand(RedisCommand.FT_SUGADD, args, (cmd)->cmd.ftSugadd(key, value, score),
-				(cmd)->cmd.ftSugadd(key, value, score));
+		return executeCommand(RedisCommand.FT_SUGADD, args, (cmd)->cmd.ftSugadd(key, SafeEncoder.encode(value), score),
+				(cmd)->cmd.ftSugadd(key, SafeEncoder.encode(value), score));
 	}
 
 	@Override
 	public Long ftSugAdd(final String key, final String value, final double score, final boolean incr) {
 		final CommandArguments args = CommandArguments.create(key, value).add(score).add(incr ? "INCR" : null);
-		return ftSugAdd(SafeEncoder.encode(key), SafeEncoder.encode(value), score, new LettuceSugAddArgs<>(incr), args);
+		return ftSugAdd(SafeEncoder.encode(key), value, score, new LettuceSugAddArgs(incr), args);
 	}
 
 	@Override
 	public Long ftSugAdd(final byte[] key, final byte[] value, final double score, final boolean incr) {
 		final CommandArguments args = CommandArguments.create(key, value).add(score).add(incr ? "INCR" : null);
-		return ftSugAdd(key, value, score, new LettuceSugAddArgs<>(incr), args);
+		return ftSugAdd(key, value, score, new LettuceSugAddArgs(incr), args);
 	}
 
 	@Override
 	public Long ftSugAdd(final String key, final String value, final double score, final boolean incr,
-	                     final String payload) {
+						 final String payload) {
 		final CommandArguments args = CommandArguments.create(key, value).add(score).add(incr ? "INCR" : null)
 				.add("PAYLOAD", payload);
-		return ftSugAdd(SafeEncoder.encode(key), SafeEncoder.encode(value), score,
-				new LettuceSugAddArgs<>(incr, SafeEncoder.encode(payload)), args);
+		return ftSugAdd(SafeEncoder.encode(key), value, score, new LettuceSugAddArgs(incr, payload), args);
 	}
 
 	@Override
 	public Long ftSugAdd(final byte[] key, final byte[] value, final double score, final boolean incr,
-	                     final byte[] payload) {
+						 final byte[] payload) {
 		final CommandArguments args = CommandArguments.create(key, value).add(score).add(incr ? "INCR" : null)
 				.add("PAYLOAD").add(payload);
-		return ftSugAdd(key, value, score, new LettuceSugAddArgs<>(incr, payload), args);
+		return ftSugAdd(key, value, score, new LettuceSugAddArgs(incr, SafeEncoder.encode(payload)), args);
 	}
 
 	@Override
 	public Long ftSugAdd(final String key, final String value, final double score, final String payload) {
 		final CommandArguments args = CommandArguments.create(key, value).add(score).add("PAYLOAD", payload);
-		return ftSugAdd(SafeEncoder.encode(key), SafeEncoder.encode(value), score,
-				new LettuceSugAddArgs<>(SafeEncoder.encode(payload)), args);
+		return ftSugAdd(SafeEncoder.encode(key), value, score, new LettuceSugAddArgs(payload), args);
 	}
 
 	@Override
 	public Long ftSugAdd(final byte[] key, final byte[] value, final double score, final byte[] payload) {
 		final CommandArguments args = CommandArguments.create(key, value).add(score).add("PAYLOAD").add(payload);
-		return ftSugAdd(key, value, score, new LettuceSugAddArgs<>(payload), args);
+		return ftSugAdd(key, value, score, new LettuceSugAddArgs(SafeEncoder.encode(payload)), args);
 	}
 
 	@Override
 	public Status ftSugDel(final String key, final String value) {
 		final CommandArguments args = CommandArguments.create(key, value);
-		return executeCommand(RedisCommand.FT_SUGDEL, args,
-				(cmd)->cmd.ftSugdel(SafeEncoder.encode(key), SafeEncoder.encode(value)),
-				(cmd)->cmd.ftSugdel(SafeEncoder.encode(key), SafeEncoder.encode(value)), new BooleanStatusConverter());
+		return ftSugDel(SafeEncoder.encode(key), value, args);
 	}
 
 	@Override
 	public Status ftSugDel(final byte[] key, final byte[] value) {
 		final CommandArguments args = CommandArguments.create(key, value);
-		return executeCommand(RedisCommand.FT_SUGDEL, args, (cmd)->cmd.ftSugdel(key, value),
-				(cmd)->cmd.ftSugdel(key, value), new BooleanStatusConverter());
+		return ftSugDel(key, SafeEncoder.encode(value), args);
 	}
 
 	@Override
 	public List<Suggestion> ftSugGet(final String key, final String prefix) {
 		final CommandArguments args = CommandArguments.create(key, prefix);
-		return executeCommand(RedisCommand.FT_SUGGET, args,
-				(cmd)->cmd.ftSugget(SafeEncoder.encode(key), SafeEncoder.encode(prefix)),
-				(cmd)->cmd.ftSugget(SafeEncoder.encode(key), SafeEncoder.encode(prefix)),
-				new ListConverter<>(new SuggestionConverter()));
+		return ftSugGet(SafeEncoder.encode(key), prefix, args);
 	}
 
 	@Override
 	public List<Suggestion> ftSugGet(final byte[] key, final byte[] prefix) {
 		final CommandArguments args = CommandArguments.create(key, prefix);
-		return executeCommand(RedisCommand.FT_SUGGET, args, (cmd)->cmd.ftSugget(key, prefix),
-				(cmd)->cmd.ftSugget(key, prefix), new ListConverter<>(new SuggestionConverter()));
+		return ftSugGet(key, SafeEncoder.encode(prefix), args);
 	}
 
 	@Override
 	public List<Suggestion> ftSugGet(final String key, final String prefix, final SugGetArgument argument) {
 		final CommandArguments args = CommandArguments.create(key, prefix).add(argument);
-		return executeCommand(RedisCommand.FT_SUGGET, args,
-				(cmd)->cmd.ftSugget(SafeEncoder.encode(key), SafeEncoder.encode(prefix),
-						new LettuceSugGetArgs<>(argument)),
-				(cmd)->cmd.ftSugget(SafeEncoder.encode(key), SafeEncoder.encode(prefix),
-						new LettuceSugGetArgs<>(argument)),
-				new ListConverter<>(new SuggestionConverter()));
+		return ftSugGet(SafeEncoder.encode(key), prefix, argument, args);
 	}
 
 	@Override
 	public List<Suggestion> ftSugGet(final byte[] key, final byte[] prefix, final SugGetArgument argument) {
 		final CommandArguments args = CommandArguments.create(key, prefix).add(argument);
-		return executeCommand(RedisCommand.FT_SUGGET, args,
-				(cmd)->cmd.ftSugget(key, prefix, new LettuceSugGetArgs<>(argument)),
-				(cmd)->cmd.ftSugget(key, prefix, new LettuceSugGetArgs<>(argument)),
-				new ListConverter<>(new SuggestionConverter()));
+		return ftSugGet(key, SafeEncoder.encode(prefix), argument, args);
 	}
 
 	@Override
@@ -176,9 +159,34 @@ public final class LettuceAutoSuggestCommands extends AbstractLettuceRedisComman
 	}
 
 	private Long ftSugAdd(final byte[] key, final byte[] value, final double score,
-	                      final SugAddArgs<byte[], byte[]> sugAddArgs, final CommandArguments args) {
+						  final SugAddArgs sugAddArgs, final CommandArguments args) {
+		return executeCommand(RedisCommand.FT_SUGADD, args,
+				(cmd)->cmd.ftSugadd(key, SafeEncoder.encode(value), score, sugAddArgs),
+				(cmd)->cmd.ftSugadd(key, SafeEncoder.encode(value), score, sugAddArgs));
+	}
+
+	private Long ftSugAdd(final byte[] key, final String value, final double score,
+						  final SugAddArgs sugAddArgs, final CommandArguments args) {
 		return executeCommand(RedisCommand.FT_SUGADD, args, (cmd)->cmd.ftSugadd(key, value, score, sugAddArgs),
 				(cmd)->cmd.ftSugadd(key, value, score, sugAddArgs));
+	}
+
+	private Status ftSugDel(final byte[] key, final String value, final CommandArguments args) {
+		return executeCommand(RedisCommand.FT_SUGDEL, args, (cmd)->cmd.ftSugdel(key, value),
+				(cmd)->cmd.ftSugdel(key, value), new BooleanStatusConverter());
+	}
+
+	private List<Suggestion> ftSugGet(final byte[] key, final String prefix, final CommandArguments args) {
+		return executeCommand(RedisCommand.FT_SUGGET, args, (cmd)->cmd.ftSugget(key, prefix),
+				(cmd)->cmd.ftSugget(key, prefix), new ListConverter<>(new SuggestionConverter()));
+	}
+
+	private List<Suggestion> ftSugGet(final byte[] key, final String prefix, final SugGetArgument argument,
+									  final CommandArguments args) {
+		return executeCommand(RedisCommand.FT_SUGGET, args,
+				(cmd)->cmd.ftSugget(key, prefix, new LettuceSugGetArgs(argument)),
+				(cmd)->cmd.ftSugget(key, prefix, new LettuceSugGetArgs(argument)),
+				new ListConverter<>(new SuggestionConverter()));
 	}
 
 }
