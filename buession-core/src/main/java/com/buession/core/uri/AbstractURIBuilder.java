@@ -144,7 +144,11 @@ public abstract class AbstractURIBuilder<T extends AbstractURI> {
 			String queryParam = tokenizer.nextToken();
 			int ei = queryParam.indexOf('=');
 
-			result.put(queryParam.substring(0, ei), queryParam.substring(ei));
+			if(ei == -1){
+				result.put(queryParam, null);
+			}else{
+				result.put(queryParam.substring(0, ei), queryParam.substring(ei));
+			}
 		}
 
 		return result;
