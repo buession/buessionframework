@@ -7,7 +7,7 @@ Multi-module Java 17 library (`com.buession:*`). Each module is an independent M
 - There is no root POM and no Maven wrapper. Run Maven from `buession-parent/`; running `mvn` at the repo root fails.
 - `buession-parent/` in this repo is only the aggregator. The real build parent is the separate sibling repo `../buession-parent` (`com.buession:parent`). If that version is not in your local Maven repo, install it first:
   ```bash
-  cd ../buession-parent && mvn install -Dmaven.test.skip=true -Dgpg.skip=true
+  (cd ../buession-parent && mvn install -Dmaven.test.skip=true -Dgpg.skip=true)
   ```
 - Full build / install:
   ```bash
