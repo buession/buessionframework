@@ -584,7 +584,7 @@ public class Apache5AsyncClient extends AbstractApacheAsyncClient {
 
 			try{
 				response.setContentLength(Integer.parseInt(httpResponse.getFirstHeader("Content-Length").getValue()));
-			}catch(NumberFormatException e){
+			}catch(Exception e){
 				response.setContentLength(response.getBody().length());
 			}
 
