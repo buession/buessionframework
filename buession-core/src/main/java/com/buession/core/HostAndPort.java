@@ -123,7 +123,12 @@ public class HostAndPort implements Serializable {
 	 */
 	public static HostAndPort create(final String addr) {
 		int ci = addr.indexOf(':');
-		return new HostAndPort(addr.substring(0, ci), Integer.parseInt(addr.substring(ci + 1)));
+
+		if(ci == -1){
+			return new HostAndPort(addr, 0);
+		}else{
+			return new HostAndPort(addr.substring(0, ci), Integer.parseInt(addr.substring(ci + 1)));
+		}
 	}
 
 	@Override
