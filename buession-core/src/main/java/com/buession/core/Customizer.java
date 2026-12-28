@@ -33,6 +33,7 @@ package com.buession.core;
  * @author Yong.Teng
  * @since 2.3.0
  */
+@Deprecated
 @FunctionalInterface
 public interface Customizer<T> {
 

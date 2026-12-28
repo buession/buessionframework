@@ -34,7 +34,6 @@ import com.buession.redis.core.Constants;
 import com.buession.redis.core.PoolConfig;
 import com.buession.redis.core.RedisNode;
 import com.buession.redis.core.RedisServer;
-import com.buession.redis.core.Role;
 import com.buession.redis.core.internal.convert.response.OkStatusConverter;
 import com.buession.redis.exception.RedisConnectionFailureException;
 import redis.clients.jedis.CommandArguments;
@@ -45,12 +44,10 @@ import redis.clients.jedis.Protocol;
 import redis.clients.jedis.RedisSentinelClient;
 import redis.clients.jedis.builders.SentinelClientBuilder;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
-import java.util.Properties;
-import java.util.stream.Collectors;
 
 /**
  * Jedis 哨兵模式连接器
@@ -305,21 +302,8 @@ public class JedisSentinelConnection extends AbstractJedisRedisConnection<RedisS
 		return clientConfigBuilder.build();
 	}
 
-	protected List<RedisServer> parseRedisServer(final List<Map<String, String>> nodes, final Role role) {
-		if(nodes == null){
-			return null;
-		}
-
-		return nodes.stream().filter(Objects::nonNull).map((node)->{
-			Properties properties = new Properties();
-			properties.putAll(node);
-
-			RedisServer redisServer = new RedisServer(node.get("ip"), Integer.parseInt(node.get("port")), properties);
-			redisServer.setName(node.get("name"));
-			redisServer.setRole(role);
-
-			return redisServer;
-		}).collect(Collectors.toList());
+	@Override
+	protected void doClose() throws IOException {
 	}
 
 }

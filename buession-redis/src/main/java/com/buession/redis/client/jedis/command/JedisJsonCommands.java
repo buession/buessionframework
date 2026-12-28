@@ -489,7 +489,7 @@ public final class JedisJsonCommands extends AbstractJedisRedisCommands implemen
 		final CommandArguments args = CommandArguments.create(key);
 		return executeCommand(RedisCommand.JSON_OBJKEYS, args, null, null,
 				(cmd)->cmd.jsonObjKeys(SafeEncoder.encode(key), JedisPath.ROOT_PATH),
-				new ListConverter<>(Converters.stringListBinaryListConverter()));
+				new ListConverter<>(Converters.STRING_LIST_BINARY_LIST_CONVERTER));
 	}
 
 	@Override
@@ -504,7 +504,7 @@ public final class JedisJsonCommands extends AbstractJedisRedisCommands implemen
 		final CommandArguments args = CommandArguments.create(key, path);
 		return executeCommand(RedisCommand.JSON_OBJKEYS, args, null, null,
 				(cmd)->cmd.jsonObjKeys(SafeEncoder.encode(key), new JedisPath(path)),
-				new ListConverter<>(Converters.stringListBinaryListConverter()));
+				new ListConverter<>(Converters.STRING_LIST_BINARY_LIST_CONVERTER));
 	}
 
 	@Override

@@ -233,7 +233,7 @@ public final class LettuceJsonCommands extends AbstractLettuceRedisCommands impl
 		return executeCommand(RedisCommand.JSON_ARRPOP, args,
 				(cmd)->cmd.jsonArrpopRaw(key, new LettuceJsonPath(path)),
 				(cmd)->cmd.jsonArrpopRaw(key, new LettuceJsonPath(path)),
-				Converters.stringListBinaryListConverter());
+				Converters.STRING_LIST_BINARY_LIST_CONVERTER);
 	}
 
 	@Override
@@ -250,7 +250,7 @@ public final class LettuceJsonCommands extends AbstractLettuceRedisCommands impl
 		return executeCommand(RedisCommand.JSON_ARRPOP, args,
 				(cmd)->cmd.jsonArrpopRaw(key, new LettuceJsonPath(path), index),
 				(cmd)->cmd.jsonArrpopRaw(key, new LettuceJsonPath(path), index),
-				Converters.stringListBinaryListConverter());
+				Converters.STRING_LIST_BINARY_LIST_CONVERTER);
 	}
 
 	@Override
@@ -434,7 +434,7 @@ public final class LettuceJsonCommands extends AbstractLettuceRedisCommands impl
 		return executeCommand(RedisCommand.JSON_GET, args,
 				(cmd)->cmd.jsonGetRaw(key, arrayConverter.convert(path)),
 				(cmd)->cmd.jsonGetRaw(key, arrayConverter.convert(path)),
-				Converters.stringListBinaryListConverter());
+				Converters.STRING_LIST_BINARY_LIST_CONVERTER);
 	}
 
 	@Override
@@ -457,7 +457,7 @@ public final class LettuceJsonCommands extends AbstractLettuceRedisCommands impl
 		return executeCommand(RedisCommand.JSON_GET, args,
 				(cmd)->cmd.jsonGetRaw(key, new LettuceJsonGetArgs(argument), arrayConverter.convert(path)),
 				(cmd)->cmd.jsonGetRaw(key, new LettuceJsonGetArgs(argument), arrayConverter.convert(path)),
-				Converters.stringListBinaryListConverter());
+				Converters.STRING_LIST_BINARY_LIST_CONVERTER);
 	}
 
 	@Override
@@ -492,7 +492,7 @@ public final class LettuceJsonCommands extends AbstractLettuceRedisCommands impl
 		return executeCommand(RedisCommand.JSON_MGET, args,
 				(cmd)->cmd.jsonMGetRaw(new LettuceJsonPath(path), keys),
 				(cmd)->cmd.jsonMGetRaw(new LettuceJsonPath(path), keys),
-				Converters.stringListBinaryListConverter());
+				Converters.STRING_LIST_BINARY_LIST_CONVERTER);
 	}
 
 	@Override

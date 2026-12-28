@@ -49,7 +49,6 @@ import redis.clients.jedis.csc.CacheConfig;
 import redis.clients.jedis.providers.ConnectionProvider;
 
 import java.io.File;
-import java.io.IOException;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -247,38 +246,6 @@ public abstract class AbstractJedisRedisConnection<C extends UnifiedJedis> exten
 			}
 		}
 		return connectionProvider;
-	}
-
-	@Override
-	protected void doDestroy() throws IOException {
-		if(client != null){
-			client.close();
-		}
-		doClose1();
-
-		if(logger.isInfoEnabled()){
-			logger.debug("{} destroy.", getClass().getSimpleName());
-		}
-	}
-
-	@Override
-	protected void doClose() throws IOException {
-		doClose1();
-
-		if(logger.isInfoEnabled()){
-			logger.debug("{} close.", getClass().getSimpleName());
-		}
-	}
-
-	private void doClose1() {
-		if(pipeline != null){
-			pipeline.close();
-			pipeline = null;
-		}
-		if(transaction != null){
-			transaction.close();
-			transaction = null;
-		}
 	}
 
 }

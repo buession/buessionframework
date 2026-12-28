@@ -67,7 +67,7 @@ public final class JedisTopKCommands extends AbstractJedisRedisCommands implemen
 				(cmd)->cmd.topkAdd(SafeEncoder.encode(key), SafeEncoder.encode(items)),
 				(cmd)->cmd.topkAdd(SafeEncoder.encode(key), SafeEncoder.encode(items)),
 				(cmd)->cmd.topkAdd(SafeEncoder.encode(key), SafeEncoder.encode(items)),
-				Converters.stringListBinaryListConverter());
+				Converters.STRING_LIST_BINARY_LIST_CONVERTER);
 	}
 
 	@Override
@@ -104,7 +104,7 @@ public final class JedisTopKCommands extends AbstractJedisRedisCommands implemen
 				(cmd)->cmd.topkIncrBy(SafeEncoder.encode(key), arrayKeyValueMapConverter.convert(items)),
 				(cmd)->cmd.topkIncrBy(SafeEncoder.encode(key), arrayKeyValueMapConverter.convert(items)),
 				(cmd)->cmd.topkIncrBy(SafeEncoder.encode(key), arrayKeyValueMapConverter.convert(items)),
-				Converters.stringListBinaryListConverter());
+				Converters.STRING_LIST_BINARY_LIST_CONVERTER);
 	}
 
 	@Override

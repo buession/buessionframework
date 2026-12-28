@@ -33,6 +33,7 @@ import redis.clients.jedis.DefaultJedisClientConfig;
 import redis.clients.jedis.RedisClient;
 import redis.clients.jedis.builders.StandaloneClientBuilder;
 
+import java.io.IOException;
 import java.util.Optional;
 
 /**
@@ -103,6 +104,10 @@ public class JedisConnection extends AbstractJedisRedisConnection<RedisClient> i
 		}
 
 		return client == null ? Status.FAILURE : Status.SUCCESS;
+	}
+
+	@Override
+	protected void doClose() throws IOException {
 	}
 
 }

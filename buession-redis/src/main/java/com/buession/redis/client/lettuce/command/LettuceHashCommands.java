@@ -157,7 +157,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 
 	@Override
 	public List<Long> hExpireAt(final String key, final long unixTimestamp, final ExpireOption option,
-	                            final String... fields) {
+								final String... fields) {
 		final CommandArguments args = CommandArguments.create(key).add(unixTimestamp).add(option)
 				.add(Keyword.Hash.FIELDS).add(fields.length).add(fields);
 		return executeCommand(RedisCommand.HEXPIREAT, args,
@@ -169,7 +169,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 
 	@Override
 	public List<Long> hExpireAt(final byte[] key, final long unixTimestamp, final ExpireOption option,
-	                            final byte[]... fields) {
+								final byte[]... fields) {
 		final CommandArguments args = CommandArguments.create(key).add(unixTimestamp).add(option)
 				.add(Keyword.Hash.FIELDS).add(fields.length).add(fields);
 		return executeCommand(RedisCommand.HEXPIREAT, args,
@@ -213,7 +213,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 	public Map<String, String> hGetAll(final String key) {
 		final CommandArguments args = CommandArguments.create(key);
 		return executeCommand(RedisCommand.HGETALL, args, (cmd)->cmd.hgetall(SafeEncoder.encode(key)),
-				(cmd)->cmd.hgetall(SafeEncoder.encode(key)), Converters.binaryMapStringMapConverter());
+				(cmd)->cmd.hgetall(SafeEncoder.encode(key)), Converters.BINARY_MAP_STRING_MAP_CONVERTER);
 	}
 
 	@Override
@@ -450,7 +450,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 
 	@Override
 	public List<Long> hPExpireAt(final String key, final long unixTimestamp, final ExpireOption option,
-	                             final String... fields) {
+								 final String... fields) {
 		final CommandArguments args = CommandArguments.create(key).add(unixTimestamp).add(option)
 				.add(Keyword.Hash.FIELDS).add(fields.length).add(fields);
 		return executeCommand(RedisCommand.HPEXPIREAT, args,
@@ -462,7 +462,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 
 	@Override
 	public List<Long> hPExpireAt(final byte[] key, final long unixTimestamp, final ExpireOption option,
-	                             final byte[]... fields) {
+								 final byte[]... fields) {
 		final CommandArguments args = CommandArguments.create(key).add(unixTimestamp).add(option)
 				.add(Keyword.Hash.FIELDS).add(fields.length).add(fields);
 		return executeCommand(RedisCommand.HPEXPIREAT, args,
@@ -522,7 +522,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 	public List<String> hRandField(final String key, final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(count);
 		return executeCommand(RedisCommand.HRANDFIELD, args, (cmd)->cmd.hrandfield(SafeEncoder.encode(key), count),
-				(cmd)->cmd.hrandfield(SafeEncoder.encode(key), count), Converters.binaryListStringListConverter());
+				(cmd)->cmd.hrandfield(SafeEncoder.encode(key), count), Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -580,7 +580,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 
 	@Override
 	public ScanResult<KeyValue<String, String>> hScan(final String key, final String cursor, final String pattern,
-	                                                  final int count) {
+													  final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(cursor).add(Keyword.Scan.MATCH).add(pattern)
 				.add(Keyword.Common.COUNT).add(count);
 		return hStringScan(SafeEncoder.encode(key), cursor, new LettuceScanArgs(pattern, count), args);
@@ -588,7 +588,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 
 	@Override
 	public ScanResult<KeyValue<byte[], byte[]>> hScan(final byte[] key, final byte[] cursor, final byte[] pattern,
-	                                                  final int count) {
+													  final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(cursor).add(Keyword.Scan.MATCH).add(pattern)
 				.add(Keyword.Common.COUNT).add(count);
 		return hBinaryScan(key, cursor, new LettuceScanArgs(pattern, count), args);
@@ -640,7 +640,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 
 	@Override
 	public ScanResult<String> hScanNoValues(final String key, final String cursor, final String pattern,
-	                                        final int count) {
+											final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(cursor).add(Keyword.Scan.MATCH).add(pattern)
 				.add(Keyword.Common.COUNT).add(count).add("NOVALUES");
 		return hStringScanNoValues(SafeEncoder.encode(key), cursor, new LettuceScanArgs(pattern, count), args);
@@ -648,7 +648,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 
 	@Override
 	public ScanResult<byte[]> hScanNoValues(final byte[] key, final byte[] cursor, final byte[] pattern,
-	                                        final int count) {
+											final int count) {
 		final CommandArguments args = CommandArguments.create(key).add(cursor).add(Keyword.Scan.MATCH).add(pattern)
 				.add(Keyword.Common.COUNT).add(count).add("NOVALUES");
 		return hBinaryScanNoValues(key, cursor, new LettuceScanArgs(pattern, count), args);
@@ -731,7 +731,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 	@SuppressWarnings({"unchecked"})
 	@Override
 	public Status hSetEx(final String key, final FnxFxx fnxFxx, final PxExType exType, final long expires,
-	                     final KeyValue<String, String>... data) {
+						 final KeyValue<String, String>... data) {
 		final CommandArguments args = CommandArguments.create(key).add(fnxFxx).add(exType).add(expires).add(data);
 		return hStringSetEx(SafeEncoder.encode(key), new LettuceHSetExArgs(fnxFxx, exType, expires), data, args);
 	}
@@ -739,7 +739,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 	@SuppressWarnings({"unchecked"})
 	@Override
 	public Status hSetEx(final byte[] key, final FnxFxx fnxFxx, final PxExType exType, final long expires,
-	                     final KeyValue<byte[], byte[]>... data) {
+						 final KeyValue<byte[], byte[]>... data) {
 		final CommandArguments args = CommandArguments.create(key).add(fnxFxx).add(exType).add(expires).add(data);
 		return hBinarySetEx(key, new LettuceHSetExArgs(fnxFxx, exType, expires), data, args);
 	}
@@ -747,7 +747,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 	@SuppressWarnings({"unchecked"})
 	@Override
 	public Status hSetEx(final String key, final PxExType exType, final long expires,
-	                     final KeyValue<String, String>... data) {
+						 final KeyValue<String, String>... data) {
 		final CommandArguments args = CommandArguments.create(key).add(exType).add(expires).add(data);
 		return hStringSetEx(SafeEncoder.encode(key), new LettuceHSetExArgs(exType, expires), data, args);
 	}
@@ -755,7 +755,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 	@SuppressWarnings({"unchecked"})
 	@Override
 	public Status hSetEx(final byte[] key, final PxExType exType, final long expires,
-	                     final KeyValue<byte[], byte[]>... data) {
+						 final KeyValue<byte[], byte[]>... data) {
 		final CommandArguments args = CommandArguments.create(key).add(exType).add(expires).add(data);
 		return hBinarySetEx(key, new LettuceHSetExArgs(exType, expires), data, args);
 	}
@@ -812,7 +812,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 	public List<String> hVals(final String key) {
 		final CommandArguments args = CommandArguments.create(key);
 		return executeCommand(RedisCommand.HVALS, args, (cmd)->cmd.hvals(SafeEncoder.encode(key)),
-				(cmd)->cmd.hvals(SafeEncoder.encode(key)), Converters.binaryListStringListConverter());
+				(cmd)->cmd.hvals(SafeEncoder.encode(key)), Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -822,21 +822,21 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 	}
 
 	private ScanResult<KeyValue<String, String>> hStringScan(final byte[] key, final String cursor,
-	                                                         final ScanArgs scanArgs, final CommandArguments args) {
+															 final ScanArgs scanArgs, final CommandArguments args) {
 		return executeCommand(RedisCommand.SCAN, args, (cmd)->cmd.hscan(key, new LettuceScanCursor(cursor), scanArgs),
 				(cmd)->cmd.hscan(key, new LettuceScanCursor(cursor), scanArgs),
 				new ScanCursorConverter.MapScanCursorConverter<>(SafeEncoder::encode, SafeEncoder::encode));
 	}
 
 	private <V> ScanResult<KeyValue<byte[], byte[]>> hBinaryScan(final byte[] key, final byte[] cursor,
-	                                                             final ScanArgs scanArgs, final CommandArguments args) {
+																 final ScanArgs scanArgs, final CommandArguments args) {
 		return executeCommand(RedisCommand.SCAN, args, (cmd)->cmd.hscan(key, new LettuceScanCursor(cursor), scanArgs),
 				(cmd)->cmd.hscan(key, new LettuceScanCursor(cursor), scanArgs),
 				new ScanCursorConverter.MapScanCursorConverter<>((k)->k, (v)->v));
 	}
 
 	private ScanResult<String> hStringScanNoValues(final byte[] key, final String cursor,
-	                                               final ScanArgs scanArgs, final CommandArguments args) {
+												   final ScanArgs scanArgs, final CommandArguments args) {
 		return executeCommand(RedisCommand.SCAN, args, (cmd)->cmd.hscanNovalues(key,
 						new LettuceScanCursor(cursor), scanArgs),
 				(cmd)->cmd.hscanNovalues(key, new LettuceScanCursor(cursor), scanArgs),
@@ -844,7 +844,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 	}
 
 	private ScanResult<byte[]> hBinaryScanNoValues(final byte[] key, final byte[] cursor, final ScanArgs scanArgs,
-	                                               final CommandArguments args) {
+												   final CommandArguments args) {
 		return executeCommand(RedisCommand.SCAN, args,
 				(cmd)->cmd.hscanNovalues(key, new LettuceScanCursor(cursor), scanArgs),
 				(cmd)->cmd.hscanNovalues(key, new LettuceScanCursor(cursor), scanArgs),
@@ -852,7 +852,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 	}
 
 	private Status hStringSetEx(final byte[] key, final HSetExArgs hSetExArgs, final KeyValue<String, String>[] data,
-	                            final CommandArguments args) {
+								final CommandArguments args) {
 		final ArrayKeyValueMapConverter<String, String, byte[], byte[]> arrayKeyValueMapConverter =
 				new ArrayKeyValueMapConverter<>(SafeEncoder::encode, SafeEncoder::encode);
 		return executeCommand(RedisCommand.HSETEX, args,
@@ -862,7 +862,7 @@ public final class LettuceHashCommands extends AbstractLettuceRedisCommands impl
 	}
 
 	private Status hBinarySetEx(final byte[] key, final HSetExArgs hSetExArgs, final KeyValue<byte[], byte[]>[] data,
-	                            final CommandArguments args) {
+								final CommandArguments args) {
 		final ArrayKeyValueMapConverter<byte[], byte[], byte[], byte[]> arrayKeyValueMapConverter = new ArrayKeyValueMapConverter<>(
 				(k)->k, (v)->v);
 		return executeCommand(RedisCommand.HSETEX, args,

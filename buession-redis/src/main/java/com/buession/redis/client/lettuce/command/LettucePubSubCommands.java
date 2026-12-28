@@ -76,7 +76,7 @@ public final class LettucePubSubCommands extends AbstractLettuceRedisCommands im
 	@Override
 	public List<String> pubsubChannels() {
 		return executeCommand(RedisCommand.PUBSUB, RedisSubCommand.PUBSUB_CHANNELS, (cmd)->cmd.pubsubChannels(),
-				(cmd)->cmd.pubsubChannels(), Converters.binaryListStringListConverter());
+				(cmd)->cmd.pubsubChannels(), Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -85,7 +85,7 @@ public final class LettucePubSubCommands extends AbstractLettuceRedisCommands im
 		return executeCommand(RedisCommand.PUBSUB, RedisSubCommand.PUBSUB_CHANNELS, args,
 				(cmd)->cmd.pubsubChannels(SafeEncoder.encode(pattern)),
 				(cmd)->cmd.pubsubChannels(SafeEncoder.encode(pattern)),
-				Converters.binaryListStringListConverter());
+				Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -127,7 +127,7 @@ public final class LettucePubSubCommands extends AbstractLettuceRedisCommands im
 	public List<String> pubsubShardChannels() {
 		return executeCommand(RedisCommand.PUBSUB, RedisSubCommand.PUBSUB_SHARDCHANNELS,
 				(cmd)->cmd.pubsubShardChannels(), (cmd)->cmd.pubsubShardChannels(),
-				Converters.binaryListStringListConverter());
+				Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override
@@ -136,7 +136,7 @@ public final class LettucePubSubCommands extends AbstractLettuceRedisCommands im
 		return executeCommand(RedisCommand.PUBSUB, RedisSubCommand.PUBSUB_SHARDCHANNELS, args,
 				(cmd)->cmd.pubsubShardChannels(SafeEncoder.encode(pattern)),
 				(cmd)->cmd.pubsubShardChannels(SafeEncoder.encode(pattern)),
-				Converters.binaryListStringListConverter());
+				Converters.BINARY_LIST_STRING_LIST_CONVERTER);
 	}
 
 	@Override

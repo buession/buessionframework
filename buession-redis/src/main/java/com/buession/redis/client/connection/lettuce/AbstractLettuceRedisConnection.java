@@ -121,7 +121,7 @@ public abstract class AbstractLettuceRedisConnection<K, V, C extends BaseRedisCl
 	 * 		Redis 编解码器
 	 */
 	public AbstractLettuceRedisConnection(LettuceRedisDataSource dataSource, PoolConfig poolConfig,
-	                                      RedisCodec<K, V> codec) {
+										  RedisCodec<K, V> codec) {
 		super(dataSource, poolConfig);
 		this.codec = codec;
 	}
@@ -275,34 +275,9 @@ public abstract class AbstractLettuceRedisConnection<K, V, C extends BaseRedisCl
 	}
 
 	@Override
-	protected void doDestroy() throws IOException {
+	protected void doClose() throws IOException {
 		if(client != null){
 			client.close();
-		}
-		doClose1();
-
-		if(logger.isInfoEnabled()){
-			logger.debug("{} destroy.", getClass().getSimpleName());
-		}
-	}
-
-	@Override
-	protected void doClose() throws IOException {
-		doClose1();
-
-		if(logger.isInfoEnabled()){
-			logger.debug("{} close.", getClass().getSimpleName());
-		}
-	}
-
-	private void doClose1() {
-		if(pipeline != null){
-			pipeline.close();
-			pipeline = null;
-		}
-		if(transaction != null){
-			transaction.close();
-			transaction = null;
 		}
 	}
 

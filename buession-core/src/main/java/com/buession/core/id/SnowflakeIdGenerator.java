@@ -26,11 +26,6 @@ package com.buession.core.id;
 
 import com.buession.core.utils.Assert;
 import com.buession.core.utils.RandomUtils;
-import com.buession.core.utils.StringUtils;
-
-import java.net.InetAddress;
-import java.net.UnknownHostException;
-import java.util.concurrent.TimeUnit;
 
 /**
  * 雪花算法 ID 生成器
@@ -90,12 +85,12 @@ public class SnowflakeIdGenerator implements IdGenerator<Long> {
 	/**
 	 * 数据中心ID(0~31)
 	 */
-	private long datacenterId;
+	private final long datacenterId;
 
 	/**
 	 * 工作机器ID(0~31)
 	 */
-	private long workerId;
+	private final long workerId;
 
 	/**
 	 * 毫秒内序列(0~4095)
@@ -130,23 +125,8 @@ public class SnowflakeIdGenerator implements IdGenerator<Long> {
 								final int sequenceBits) {
 		initialize(timeBits, datacenterBits, workerBits, sequenceBits);
 
-		try{
-			String address = InetAddress.getLocalHost().getHostAddress();
-			String[] addrs = StringUtils.split(address, '.');
-
-			this.datacenterId = Long.parseLong(addrs[0] + addrs[1]);
-			this.workerId = Long.parseLong(addrs[2] + addrs[3]);
-		}catch(UnknownHostException e){
-			//
-		}
-
-		if(this.datacenterId == 0L){
-			this.datacenterId = RandomUtils.nextInt(4);
-		}
-
-		if(this.workerId == 0L){
-			this.workerId = RandomUtils.nextInt(8);
-		}
+		this.datacenterId = RandomUtils.nextInt(0, 31);
+		this.workerId = RandomUtils.nextInt(0, 31);
 	}
 
 	/**

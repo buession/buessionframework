@@ -30,6 +30,7 @@ import com.buession.core.utils.Assert;
 import com.buession.web.http.response.IServerInfoFilter;
 import com.buession.web.utils.ServerInfoFilterUtils;
 import com.buession.web.utils.ServerUtils;
+import jakarta.annotation.Nullable;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -154,8 +155,13 @@ public class ServerInfoFilter extends OncePerRequestFilter implements IServerInf
 		filterChain.doFilter(request, response);
 	}
 
-	protected String format(final String computerName) {
-		return ServerInfoFilterUtils.format(computerName, getPrefix(), getStripPrefix(), getSuffix(), getStripSuffix());
+	protected String format(@Nullable final String computerName) {
+		if(computerName == null){
+			return "";
+		}else{
+			return ServerInfoFilterUtils.format(computerName, getPrefix(), getStripPrefix(), getSuffix(),
+					getStripSuffix());
+		}
 	}
 
 }

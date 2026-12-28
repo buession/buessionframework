@@ -29,15 +29,10 @@ import io.lettuce.core.search.arguments.SugAddArgs;
 /**
  * Lettuce {@link SugAddArgs} 扩展
  *
- * @param <K>
- * 		Key 类型
- * @param <V>
- * 		值类型
- *
  * @author Yong.Teng
  * @since 4.0.0
  */
-public final class LettuceSugAddArgs<K, V> extends SugAddArgs<K, V> {
+public final class LettuceSugAddArgs extends SugAddArgs {
 
 	/**
 	 * 构造函数
@@ -67,7 +62,7 @@ public final class LettuceSugAddArgs<K, V> extends SugAddArgs<K, V> {
 	 * @param payload
 	 * 		与词条关联的额外数据
 	 */
-	public LettuceSugAddArgs(final boolean incr, final V payload) {
+	public LettuceSugAddArgs(final boolean incr, final String payload) {
 		this(incr);
 		payload(payload);
 	}
@@ -78,7 +73,7 @@ public final class LettuceSugAddArgs<K, V> extends SugAddArgs<K, V> {
 	 * @param payload
 	 * 		与词条关联的额外数据
 	 */
-	public LettuceSugAddArgs(final V payload) {
+	public LettuceSugAddArgs(final String payload) {
 		super();
 		payload(payload);
 	}
