@@ -39,6 +39,7 @@ import redis.clients.jedis.JedisCluster;
 import redis.clients.jedis.RedisClusterClient;
 import redis.clients.jedis.builders.ClusterClientBuilder;
 
+import java.io.IOException;
 import java.time.Duration;
 import java.util.Optional;
 
@@ -185,6 +186,10 @@ public class JedisClusterConnection extends AbstractJedisRedisConnection<RedisCl
 		}
 
 		return client == null ? Status.FAILURE : Status.SUCCESS;
+	}
+
+	@Override
+	protected void doClose() throws IOException {
 	}
 
 }

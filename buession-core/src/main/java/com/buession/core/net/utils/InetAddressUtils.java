@@ -29,7 +29,12 @@ import com.buession.core.utils.StringUtils;
 import com.buession.core.validator.Validate;
 
 import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.net.SocketException;
 import java.net.UnknownHostException;
+import java.util.Enumeration;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * 网络地址工具
@@ -40,6 +45,34 @@ import java.net.UnknownHostException;
 public class InetAddressUtils {
 
 	private InetAddressUtils() {
+	}
+
+	/**
+	 * 获取所有网络接口的 IP 地址
+	 *
+	 * @return 所有网络接口的 IP 地址
+	 *
+	 * @throws SocketException
+	 *        {@link SocketException} 异常
+	 * @since 5.0.2
+	 */
+	public static Set<String> getIpAddress() throws SocketException {
+		Enumeration<NetworkInterface> interfaces = NetworkInterface.getNetworkInterfaces();
+		Set<String> ips = new HashSet<>();
+
+		while(interfaces.hasMoreElements()){
+			NetworkInterface ni = interfaces.nextElement();
+
+			if(isUpAndNotLoopback(ni)){
+				Enumeration<InetAddress> addresses = ni.getInetAddresses();
+				while(addresses.hasMoreElements()){
+					InetAddress addr = addresses.nextElement();
+					ips.add(addr.getHostAddress());
+				}
+			}
+		}
+
+		return ips;
 	}
 
 	/**
@@ -97,6 +130,10 @@ public class InetAddressUtils {
 		}
 
 		return result;
+	}
+
+	private static boolean isUpAndNotLoopback(final NetworkInterface networkInterface) throws SocketException {
+		return networkInterface != null && networkInterface.isLoopback() == false && networkInterface.isUp();
 	}
 
 }

@@ -26,6 +26,10 @@ Buession Framework Changelog
 ### 🐞 Bug 修复
 
 - 修复 File 获取 MiME TYpe 时，扩展名中有 _ 和 - 获取失败的问题
+- 修复 SnowflakeIdGenerator 默认 datacenterId、workerId 越界问题
+- 修复 AbstractURIBuilder 解析 query 时，参数名后无 “=” 报异常的 BUG
+- 修复从字符串创建 HostAndPort 时，字符串中无端口时报异常的 BUG
+- 修复 Apache5AsyncClient 从响应头中获取响应大小，响应中无 Content-Length 报空指针的 BUG
 
 ### ⏪ 优化
 
