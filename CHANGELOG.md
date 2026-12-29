@@ -2,7 +2,49 @@ Buession Framework Changelog
 ===========================
 
 
-## [5.0.1](https://github.com/buession/buessionframework/releases/tag/v5.0.1) (2026-11-25)
+## [5.0.2](https://github.com/buession/buessionframework/releases/tag/v5.0.2) (2026-12-28)
+
+### 🔨依赖升级
+
+- [依赖库版本升级和安全漏洞修复](https://github.com/buession/buession-parent/releases/tag/v5.0.2)
+
+### ⭐ 新特性
+
+- File Mime 新增 md 支持
+- ServerInfoFilter 支持设置前缀、后缀、删除前缀、删除后缀
+
+### 🔔 变化
+
+- com.buession.web.mvc.view.document.MetaData 变为 record 类
+- 补充文件 MIME
+
+### ⏪ 优化
+
+- 优化 redis 连接关闭
+- Redis 通用转换器优化
+
+### 🐞 Bug 修复
+
+- 修复 File 获取 MiME TYpe 时，扩展名中有 _ 和 - 获取失败的问题
+- 修复 SnowflakeIdGenerator 默认 datacenterId、workerId 越界问题
+- 修复 AbstractURIBuilder 解析 query 时，参数名后无 “=” 报异常的 BUG
+- 修复从字符串创建 HostAndPort 时，字符串中无端口时报异常的 BUG
+- 修复 Apache5AsyncClient 从响应头中获取响应大小，响应中无 Content-Length 报空指针的 BUG
+
+### ⏪ 优化
+
+- 优化 File 对象对文件的操作
+- 完善文件 Mime Type
+- httpclient 优化
+- Dao 优化
+- GeoIPResolverFactory 增加 close 方法关闭库文件流
+- 其它优化
+
+
+---
+
+
+## [5.0.1](https://github.com/buession/buessionframework/releases/tag/v5.0.1) (2026-11-28)
 
 ### 🔨依赖升级
 
@@ -32,12 +74,15 @@ Buession Framework Changelog
 - 其它优化
 
 
+---
+
 
 ## [5.0.0](https://github.com/buession/buessionframework/releases/tag/v5.0.0) (2026-08-31)
 
 ### 🔨依赖升级
 
 - [依赖库版本升级和安全漏洞修复](https://github.com/buession/buession-parent/releases/tag/v5.0.0)
+- [geoip2](https://dev.maxmind.com/geoip?lang=en) 版本升级至 5.3.0
 
 ### ⭐ 新特性
 
@@ -45,12 +90,10 @@ Buession Framework Changelog
 
 ### 🔔 变化
 
-- javax.validation 更换为 jakarta.validation
-- maxmind 数据库从代码中移除
-- geoip model 类型从 class 变更未 record
-- 删除模块 buession-beans
-- 删除模块 buession-thesaurus
-- 模块 buession-net 整合至 buession-core 中
+- com.buession.core.Configurer 不再推荐使用
+- com.buession.core.Customizer 不再推荐使用
+- com.buession.core.serializer.JsonSerializer 和 com.buession.core.serializer.JsonDeserializer 可以通过 java.util.function.Consumer 定制配置
+- com.buession.core.character.CharStream 不再推荐使用
 
 ### 🐞 Bug 修复
 

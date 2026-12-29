@@ -36,8 +36,7 @@ import java.util.List;
  * @since 4.0.0
  */
 public record CommandDoc(String summary, String since, RedisCommandGroup group, String complexity,
-                         List<History> history,
-                         List<Argument> arguments) {
+						 List<History> history, List<Argument> arguments) {
 
 	@Override
 	public String toString() {
