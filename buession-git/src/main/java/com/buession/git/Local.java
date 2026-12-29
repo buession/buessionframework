@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.git;
@@ -29,110 +29,48 @@ import java.util.Optional;
 /**
  * 本地信息
  *
+ * @param branch
+ * 		分支信息
+ *
  * @author Yong.Teng
  * @since 2.2.0
  */
-public final class Local implements Info {
-
-	/**
-	 * 分支信息
-	 */
-	private Branch branch;
-
-	/**
-	 * 构造函数
-	 */
-	public Local(){
-	}
-
-	/**
-	 * 构造函数
-	 *
-	 * @param branch
-	 * 		分支信息
-	 */
-	public Local(Branch branch){
-		this.branch = branch;
-	}
+public record Local(Branch branch) implements Info {
 
 	/**
 	 * 返回分支信息
 	 *
 	 * @return 分支信息
 	 */
-	public Branch getBranch(){
-		return branch;
-	}
-
-	/**
-	 * 设置分支信息
-	 *
-	 * @param branch
-	 * 		分支信息
-	 */
-	public void setBranch(Branch branch){
-		this.branch = branch;
+	public Branch getBranch() {
+		return branch();
 	}
 
 	@Override
-	public String toString(){
+	public String toString() {
 		final GitInfoBuilder builder = GitInfoBuilder.getInstance("local")
-				.append("branch", Optional.ofNullable(branch).orElse(new Branch()));
+				.append("branch", Optional.ofNullable(branch()).orElseGet(()->new Branch(null, null)));
 
 		return builder.build();
 	}
 
 	/**
 	 * 分支信息
+	 *
+	 * @param ahead
+	 * 		落后情况
+	 * @param behind
+	 * 		超前情况
 	 */
-	public final static class Branch implements Info {
-
-		/**
-		 * 落后情况
-		 */
-		private String ahead;
-
-		/**
-		 * 超前情况
-		 */
-		private String behind;
-
-		/**
-		 * 构造函数
-		 */
-		public Branch(){
-		}
-
-		/**
-		 * 构造函数
-		 *
-		 * @param ahead
-		 * 		落后情况
-		 * @param behind
-		 * 		超前情况
-		 */
-		public Branch(String ahead, String behind){
-			this.ahead = ahead;
-			this.behind = behind;
-		}
+	public record Branch(String ahead, String behind) implements Info {
 
 		/**
 		 * 返回落后情况
 		 *
 		 * @return 落后情况
 		 */
-		public String getAhead(){
-			return ahead;
-		}
-
-		/**
-		 * 设置落后情况
-		 *
-		 * @param ahead
-		 * 		落后情况
-		 */
-		public void setAhead(String ahead){
-			this.ahead = ahead;
+		public String getAhead() {
+			return ahead();
 		}
 
 		/**
@@ -140,25 +78,15 @@ public final class Local implements Info {
 		 *
 		 * @return 超前情况
 		 */
-		public String getBehind(){
-			return behind;
-		}
-
-		/**
-		 * 设置超前情况
-		 *
-		 * @param behind
-		 * 		超前情况
-		 */
-		public void setBehind(String behind){
-			this.behind = behind;
+		public String getBehind() {
+			return behind();
 		}
 
 		@Override
-		public String toString(){
+		public String toString() {
 			final GitInfoBuilder builder = GitInfoBuilder.getInstance("local.branch")
-					.append("ahead", ahead)
-					.append("behind", behind);
+					.append("ahead", ahead())
+					.append("behind", behind());
 
 			return builder.build();
 		}

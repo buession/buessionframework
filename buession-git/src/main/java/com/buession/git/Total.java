@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.git;
@@ -29,84 +29,53 @@ import java.util.Optional;
 /**
  * 统计信息
  *
+ * @param commit
+ * 		Commit
+ *
  * @author Yong.Teng
  * @since 2.2.0
  */
-public final class Total implements Info {
-
-	/**
-	 * Commit
-	 */
-	private Commit commit;
-
-	/**
-	 * 构造函数
-	 */
-	public Total(){
-	}
-
-	/**
-	 * 构造函数
-	 *
-	 * @param commit
-	 * 		Commit
-	 */
-	public Total(Commit commit){
-		this.commit = commit;
-	}
+public record Total(Commit commit) implements Info {
 
 	/**
 	 * 返回 Commit
 	 *
 	 * @return Commit
 	 */
-	public Commit getCommit(){
-		return commit;
-	}
-
-	/**
-	 * 设置 Commit
-	 *
-	 * @param commit
-	 * 		Commit
-	 */
-	public void setCommit(Commit commit){
-		this.commit = commit;
+	public Commit getCommit() {
+		return commit();
 	}
 
 	@Override
-	public String toString(){
+	public String toString() {
 		final GitInfoBuilder builder = GitInfoBuilder.getInstance("total")
-				.append("commit", Optional.ofNullable(commit).orElse(new Commit()));
+				.append("commit", Optional.ofNullable(commit()).orElseGet(()->new Commit(0)));
 
 		return builder.build();
 	}
 
 	/**
 	 * Commit
+	 *
+	 * @param count
+	 * 		Commit 总数
+	 *
 	 */
-	public final static class Commit extends BaseCommit {
+	public record Commit(Integer count) implements Info {
 
 		/**
-		 * 构造函数
-		 */
-		public Commit(){
-		}
-
-		/**
-		 * 构造函数
+		 * 返回 Commit 总数
 		 *
-		 * @param count
-		 * 		Commit 总数
+		 * @return Commit 总数
 		 */
-		public Commit(int count){
-			super(count);
+		public Integer getCount() {
+			return count();
 		}
 
 		@Override
-		public String toString(){
+		public String toString() {
 			final GitInfoBuilder builder = GitInfoBuilder.getInstance("total.commit")
-					.append("count", getCount());
+					.append("count", count());
 
 			return builder.build();
 		}

@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2025 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.git.parser;
@@ -81,21 +81,12 @@ public abstract class AbstractGitParser implements GitParser {
 			return null;
 		}
 
-		final Git git = new Git();
+		final String branch = properties.getProperty(Constants.PROPERTY_PREFIX + ".branch");
+		final boolean dirty = Boolean.parseBoolean(properties.getProperty(Constants.PROPERTY_PREFIX + ".dirty"));
 		final GitInfoParser infoParser = new GitInfoParser(properties);
 
-		git.setBranch(properties.getProperty(Constants.PROPERTY_PREFIX + ".branch"));
-		git.setDirty(Boolean.parseBoolean(properties.getProperty(Constants.PROPERTY_PREFIX + ".dirty")));
-
-		git.setBuild(infoParser.build());
-		git.setRemote(infoParser.remote());
-		git.setLocal(infoParser.local());
-		git.setCommit(infoParser.commit());
-		git.setClosest(infoParser.closest());
-		git.setTags(infoParser.tags());
-		git.setTotal(infoParser.total());
-
-		return git;
+		return new Git(branch, infoParser.build(), infoParser.remote(), infoParser.local(), infoParser.commit(),
+				dirty, infoParser.closest(), infoParser.tags(), infoParser.total());
 	}
 
 	protected abstract Properties loadData();

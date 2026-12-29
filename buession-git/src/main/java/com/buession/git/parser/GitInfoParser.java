@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2024 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.git.parser;
@@ -62,93 +62,47 @@ class GitInfoParser {
 	}
 
 	public Build build() {
-		final Build build = new Build();
-
-		build.setHost(getValue("build.host"));
-		build.setTime(coercePropertyToZonedDateTime("build.time"));
-
 		final Build.User user = new Build.User(getValue("build.user.name"), getValue("build.user.email"));
-
-		build.setUser(user);
-		build.setVersion(getValue("build.version"));
-
-		return build;
+		return new Build(getValue("build.host"), coercePropertyToZonedDateTime("build.time"), user,
+				getValue("build.version"));
 	}
 
 	public Remote remote() {
-		final Remote remote = new Remote();
-
-		final Remote.Origin origin = new Remote.Origin(getValue("remote.origin.url"));
-
-		remote.setOrigin(origin);
-
-		return remote;
+		return new Remote(new Remote.Origin(getValue("remote.origin.url")));
 	}
 
 	public Local local() {
-		final Local local = new Local();
-
 		final Local.Branch branch = new Local.Branch(getValue("local.branch.ahead"),
 				getValue("local.branch.behind"));
-
-		local.setBranch(branch);
-
-		return local;
+		return new Local(branch);
 	}
 
 	public Commit commit() {
-		final Commit commit = new Commit();
-
-		commit.setTime(coercePropertyToZonedDateTime(getValue("commit.time")));
-
-		final Commit.Id id = new Commit.Id();
-		id.setValue(getValue("commit.id"));
-		id.setAbbrev(getValue("commit.id.abbrev"));
-		id.setDescribe(getValue("commit.id.describe"));
-		id.setDescribeShort(getValue("commit.id.describe-short"));
-
-		commit.setId(id);
-
-		final Commit.User uer = new Commit.User(getValue("commit.user.name"), getValue("commit.user.email"));
-
-		commit.setUser(uer);
-
+		final ZonedDateTime time = coercePropertyToZonedDateTime(getValue("commit.time"));
+		final Commit.Id id = new Commit.Id(getValue("commit.id"), getValue("commit.id.abbrev"),
+				getValue("commit.id.describe"), getValue("commit.id.describe-short"));
 		final Commit.Author author = new Commit.Author(coercePropertyToZonedDateTime("commit.author.time"));
-
-		commit.setAuthor(author);
-
 		final Commit.Committer committer = new Commit.Committer(coercePropertyToZonedDateTime("commit.committer.time"));
-
-		commit.setCommitter(committer);
-
+		final Commit.User user = new Commit.User(getValue("commit.user.name"), getValue("commit.user.email"));
 		final Commit.Message message = new Commit.Message(getValue("commit.message.full"),
 				getValue("commit.message.short"));
 
-		commit.setMessage(message);
-
-		return commit;
+		return new Commit(time, id, author, committer, user, message);
 	}
 
 	public Closest closest() {
-		final Closest closest = new Closest();
-
-		final Closest.Tag tag = new Closest.Tag();
-		tag.setName(getValue("closest.tag.name"));
-
-		final Closest.Tag.Commit tagCommit = new Closest.Tag.Commit();
+		Closest.Tag.Commit tagCommit;
 		final String s = getValue("closest.tag.commit.count");
 
 		try{
-			tagCommit.setCount(Integer.parseInt(s));
+			tagCommit = new Closest.Tag.Commit(Integer.parseInt(s));
 		}catch(NumberFormatException e){
 			logger.warn(Constants.PROPERTY_PREFIX + ".closest.tag.commit.count value: {} cloud not convert to int.", s);
+			tagCommit = new Closest.Tag.Commit(null);
 		}
 
-		tag.setCommit(tagCommit);
-
-		closest.setTag(tag);
-
-		return closest;
+		final Closest.Tag tag = new Closest.Tag(getValue("closest.tag.name"), tagCommit);
+		return new Closest(tag);
 	}
 
 	public Set<String> tags() {
@@ -162,20 +116,14 @@ class GitInfoParser {
 	}
 
 	public Total total() {
-		final Total total = new Total();
-
-		final Total.Commit commit = new Total.Commit();
 		final String s = getValue("total.commit.count");
 
 		try{
-			commit.setCount(Integer.parseInt(s));
+			return new Total(new Total.Commit(Integer.parseInt(s)));
 		}catch(NumberFormatException e){
 			logger.warn(Constants.PROPERTY_PREFIX + ".total.commit.count value: {} cloud not convert to int.", s);
+			return new Total(new Total.Commit(null));
 		}
-
-		total.setCommit(commit);
-
-		return total;
 	}
 
 	private String getValue(final String key) {

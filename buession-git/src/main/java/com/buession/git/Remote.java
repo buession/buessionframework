@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.git;
@@ -29,108 +29,52 @@ import java.util.Optional;
 /**
  * 远程信息
  *
+ * @param origin
+ * 		原始信息
+ *
  * @author Yong.Teng
  * @since 2.2.0
  */
-public final class Remote implements Info {
-
-	/**
-	 * 原始信息
-	 */
-	private Origin origin;
-
-	/**
-	 * 构造函数
-	 */
-	public Remote(){
-	}
-
-	/**
-	 * 构造函数
-	 *
-	 * @param origin
-	 * 		原始信息
-	 */
-	public Remote(Origin origin){
-		this.origin = origin;
-	}
+public record Remote(Origin origin) implements Info {
 
 	/**
 	 * 返回原始信息
 	 *
 	 * @return 原始信息
 	 */
-	public Origin getOrigin(){
-		return origin;
-	}
-
-	/**
-	 * 设置原始信息
-	 *
-	 * @param origin
-	 * 		原始信息
-	 */
-	public void setOrigin(Origin origin){
-		this.origin = origin;
+	public Origin getOrigin() {
+		return origin();
 	}
 
 	@Override
-	public String toString(){
+	public String toString() {
 		final GitInfoBuilder builder = GitInfoBuilder.getInstance("remote")
-				.append("origin", Optional.ofNullable(origin).orElse(new Origin()));
+				.append("origin", Optional.ofNullable(origin()).orElseGet(()->new Origin(null)));
 
 		return builder.build();
 	}
 
 	/**
 	 * 原始信息
+	 *
+	 * @param url
+	 * 		远程仓库地址
 	 */
-	public final static class Origin implements Info {
-
-		/**
-		 * 远程仓库地址
-		 */
-		private String url;
-
-		/**
-		 * 构造函数
-		 */
-		public Origin(){
-		}
-
-		/**
-		 * 构造函数
-		 *
-		 * @param url
-		 * 		远程仓库地址
-		 */
-		public Origin(String url){
-			this.url = url;
-		}
+	public record Origin(String url) implements Info {
 
 		/**
 		 * 返回远程仓库地址
 		 *
 		 * @return 远程仓库地址
 		 */
-		public String getUrl(){
-			return url;
-		}
-
-		/**
-		 * 设置远程仓库地址
-		 *
-		 * @param url
-		 * 		远程仓库地址
-		 */
-		public void setUrl(String url){
-			this.url = url;
+		public String getUrl() {
+			return url();
 		}
 
 		@Override
-		public String toString(){
+		public String toString() {
 			final GitInfoBuilder builder = GitInfoBuilder.getInstance("remote.origin")
-					.append("url", url);
+					.append("url", url());
 
 			return builder.build();
 		}

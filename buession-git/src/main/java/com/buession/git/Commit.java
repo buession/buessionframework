@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.git;
@@ -32,91 +32,39 @@ import java.util.Optional;
 /**
  * Commit
  *
+ * @param time
+ * 		--
+ * @param id
+ * 		--
+ * @param author
+ * 		--
+ * @param committer
+ * 		--
+ * @param user
+ * 		--
+ * @param message
+ * 		--
+ *
  * @author Yong.Teng
  * @since 2.2.0
  */
-public final class Commit implements Info {
+public record Commit(ZonedDateTime time, Id id, Author author, Committer committer, User user, Message message)
+		implements Info {
 
-	private ZonedDateTime time;
-
-	private Id id;
-
-	private Author author;
-
-	private Committer committer;
-
-	/**
-	 * Commit 用户
-	 */
-	private User user;
-
-	/**
-	 * Commit 信息
-	 */
-	private Message message;
-
-	/**
-	 * 构造函数
-	 */
-	public Commit(){
+	public ZonedDateTime getTime() {
+		return time();
 	}
 
-	/**
-	 * 构造函数
-	 *
-	 * @param time
-	 * 		--
-	 * @param id
-	 * 		--
-	 * @param author
-	 * 		--
-	 * @param committer
-	 * 		--
-	 * @param user
-	 * 		--
-	 * @param message
-	 * 		--
-	 */
-	public Commit(ZonedDateTime time, Id id, Author author, Committer committer, User user,
-				  Message message){
-		this.time = time;
-		this.id = id;
-		this.author = author;
-		this.committer = committer;
-		this.user = user;
-		this.message = message;
+	public Id getId() {
+		return id();
 	}
 
-	public ZonedDateTime getTime(){
-		return time;
+	public Author getAuthor() {
+		return author();
 	}
 
-	public void setTime(ZonedDateTime time){
-		this.time = time;
-	}
-
-	public Id getId(){
-		return id;
-	}
-
-	public void setId(Id id){
-		this.id = id;
-	}
-
-	public Author getAuthor(){
-		return author;
-	}
-
-	public void setAuthor(Author author){
-		this.author = author;
-	}
-
-	public Committer getCommitter(){
-		return committer;
-	}
-
-	public void setCommitter(Committer committer){
-		this.committer = committer;
+	public Committer getCommitter() {
+		return committer();
 	}
 
 	/**
@@ -124,18 +72,8 @@ public final class Commit implements Info {
 	 *
 	 * @return Commit 用户
 	 */
-	public User getUser(){
-		return user;
-	}
-
-	/**
-	 * 设置 Commit 用户
-	 *
-	 * @param user
-	 * 		Commit 用户
-	 */
-	public void setUser(User user){
-		this.user = user;
+	public User getUser() {
+		return user();
 	}
 
 	/**
@@ -143,243 +81,121 @@ public final class Commit implements Info {
 	 *
 	 * @return Commit 信息
 	 */
-	public Message getMessage(){
-		return message;
-	}
-
-	/**
-	 * 设置 Commit 信息
-	 *
-	 * @param message
-	 * 		Commit 信息
-	 */
-	public void setMessage(Message message){
-		this.message = message;
+	public Message getMessage() {
+		return message();
 	}
 
 	@Override
-	public String toString(){
+	public String toString() {
 		final GitInfoBuilder builder = GitInfoBuilder.getInstance("commit")
-				.append("time", time)
-				.append("id", Optional.ofNullable(id).orElse(new Id()))
-				.append("author", Optional.ofNullable(author).orElse(new Author()))
-				.append("committer", Optional.ofNullable(committer).orElse(new Committer()))
-				.append("user", Optional.ofNullable(user).orElse(new User()))
-				.append("message", Optional.ofNullable(message).orElse(new Message()));
+				.append("time", time())
+				.append("id", Optional.ofNullable(id()).orElseGet(()->new Id(null, null, null, null)))
+				.append("author", Optional.ofNullable(author()).orElseGet(()->new Author(null)))
+				.append("committer", Optional.ofNullable(committer()).orElseGet(()->new Committer(null)))
+				.append("user", Optional.ofNullable(user()).orElseGet(()->new User(null, null)))
+				.append("message", Optional.ofNullable(message()).orElseGet(()->new Message(null, null)));
 
 		return builder.build();
 	}
 
-	public final static class Id implements Info {
+	public record Id(String value, String abbrev, String describe, String describeShort) implements Info {
 
-		private String value;
-
-		private String abbrev;
-
-		private String describe;
-
-		private String describeShort;
-
-		/**
-		 * 构造函数
-		 */
-		public Id(){
+		public String getValue() {
+			return value();
 		}
 
-		/**
-		 * 构造函数
-		 *
-		 * @param value
-		 * 		--
-		 * @param abbrev
-		 * 		--
-		 * @param describe
-		 * 		--
-		 * @param describeShort
-		 * 		--
-		 */
-		public Id(String value, String abbrev, String describe, String describeShort){
-			this.value = value;
-			this.abbrev = abbrev;
-			this.describe = describe;
-			this.describeShort = describeShort;
+		public String getAbbrev() {
+			return abbrev();
 		}
 
-		public String getValue(){
-			return value;
+		public String getDescribe() {
+			return describe();
 		}
 
-		public void setValue(String value){
-			this.value = value;
-		}
-
-		public String getAbbrev(){
-			return abbrev;
-		}
-
-		public void setAbbrev(String abbrev){
-			this.abbrev = abbrev;
-		}
-
-		public String getDescribe(){
-			return describe;
-		}
-
-		public void setDescribe(String describe){
-			this.describe = describe;
-		}
-
-		public String getDescribeShort(){
-			return describeShort;
-		}
-
-		public void setDescribeShort(String describeShort){
-			this.describeShort = describeShort;
+		public String getDescribeShort() {
+			return describeShort();
 		}
 
 		@Override
-		public String toString(){
+		public String toString() {
 			final GitInfoBuilder builder = GitInfoBuilder.getInstance("commit.id")
-					.append(null, value)
-					.append("abbrev", abbrev)
-					.append("describe", describe)
-					.append("describe-short", describeShort);
+					.append(null, value())
+					.append("abbrev", abbrev())
+					.append("describe", describe())
+					.append("describe-short", describeShort());
 
 			return builder.build();
 		}
 
 	}
 
-	public final static class User extends BaseUser {
+	public record User(String name, String email) implements Info {
 
 		/**
-		 * 构造函数
+		 * 返回用户名称
+		 *
+		 * @return 用户名称
 		 */
-		public User(){
-			super();
+		public String getName() {
+			return name();
 		}
 
 		/**
-		 * 构造函数
+		 * 返回用户 E-mail
 		 *
-		 * @param name
-		 * 		用户名称
-		 * @param email
-		 * 		用户 E-mail
+		 * @return 用户 E-mail
 		 */
-		public User(String name, String email){
-			super(name, email);
+		public String getEmail() {
+			return email();
 		}
 
 		@Override
-		public String toString(){
+		public String toString() {
 			final GitInfoBuilder builder = GitInfoBuilder.getInstance("commit.user")
-					.append("name", getName())
-					.append("email", getEmail());
+					.append("name", name())
+					.append("email", email());
 
 			return builder.build();
 		}
 
 	}
 
-	public final static class Author implements Info {
-
-		/**
-		 * 时间
-		 */
-		private ZonedDateTime time;
-
-		/**
-		 * 构造函数
-		 */
-		public Author(){
-		}
-
-		/**
-		 * 构造函数
-		 *
-		 * @param time
-		 * 		--
-		 */
-		public Author(ZonedDateTime time){
-			this.time = time;
-		}
+	public record Author(ZonedDateTime time) implements Info {
 
 		/**
 		 * 返回时间
 		 *
 		 * @return 时间
 		 */
-		public ZonedDateTime getTime(){
-			return time;
-		}
-
-		/**
-		 * 设置时间
-		 *
-		 * @param time
-		 * 		时间
-		 */
-		public void setTime(ZonedDateTime time){
-			this.time = time;
+		public ZonedDateTime getTime() {
+			return time();
 		}
 
 		@Override
-		public String toString(){
+		public String toString() {
 			final GitInfoBuilder builder = GitInfoBuilder.getInstance("commit.author")
-					.append("time", time);
+					.append("time", time());
 
 			return builder.build();
 		}
 
 	}
 
-	public final static class Committer implements Info {
-
-		/**
-		 * 时间
-		 */
-		private ZonedDateTime time;
-
-		/**
-		 * 构造函数
-		 */
-		public Committer(){
-		}
-
-		/**
-		 * 构造函数
-		 *
-		 * @param time
-		 * 		--
-		 */
-		public Committer(ZonedDateTime time){
-			this.time = time;
-		}
+	public record Committer(ZonedDateTime time) implements Info {
 
 		/**
 		 * 返回时间
 		 *
 		 * @return 时间
 		 */
-		public ZonedDateTime getTime(){
-			return time;
-		}
-
-		/**
-		 * 设置时间
-		 *
-		 * @param time
-		 * 		时间
-		 */
-		public void setTime(ZonedDateTime time){
-			this.time = time;
+		public ZonedDateTime getTime() {
+			return time();
 		}
 
 		@Override
-		public String toString(){
+		public String toString() {
 			final GitInfoBuilder builder = GitInfoBuilder.getInstance("commit.committer")
-					.append("time", time);
+					.append("time", time());
 
 			return builder.build();
 		}
@@ -388,54 +204,27 @@ public final class Commit implements Info {
 
 	/**
 	 * Commit 信息
+	 *
+	 * @param full
+	 * 		-
+	 * @param $short
+	 * 		-
 	 */
-	public final static class Message implements Info {
+	public record Message(String full, @JsonProperty(value = "short") String $short) implements Info {
 
-		private String full;
-
-		@JsonProperty(value = "short")
-		private String $short;
-
-		/**
-		 * 构造函数
-		 */
-		public Message(){
+		public String getFull() {
+			return full();
 		}
 
-		/**
-		 * 构造函数
-		 *
-		 * @param full
-		 * 		--
-		 * @param $short
-		 * 		--
-		 */
-		public Message(String full, String $short){
-			this.full = full;
-			this.$short = $short;
-		}
-
-		public String getShort(){
-			return $short;
-		}
-
-		public void setShort(String $short){
-			this.$short = $short;
-		}
-
-		public String getFull(){
-			return full;
-		}
-
-		public void setFull(String full){
-			this.full = full;
+		public String getShort() {
+			return $short();
 		}
 
 		@Override
-		public String toString(){
+		public String toString() {
 			final GitInfoBuilder builder = GitInfoBuilder.getInstance("commit.message")
-					.append("full", full)
-					.append("short", $short);
+					.append("full", full())
+					.append("short", $short());
 
 			return builder.build();
 		}

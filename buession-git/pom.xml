@@ -64,10 +64,8 @@
 			</exclusions>
 		</dependency>
 		<dependency>
-			<groupId>com.buession</groupId>
-			<artifactId>buession-json</artifactId>
-			<version>${project.version}</version>
-			<scope>provided</scope>
+			<groupId>tools.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
 		</dependency>
 
 		<dependency>

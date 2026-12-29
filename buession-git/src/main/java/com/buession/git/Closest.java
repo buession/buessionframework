@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.git;
@@ -29,110 +29,48 @@ import java.util.Optional;
 /**
  * Closest
  *
+ * @param tag
+ * 		Tag
+ *
  * @author Yong.Teng
  * @since 2.2.0
  */
-public final class Closest implements Info {
-
-	/**
-	 * Tag
-	 */
-	private Tag tag;
-
-	/**
-	 * 构造函数
-	 */
-	public Closest(){
-	}
-
-	/**
-	 * 构造函数
-	 *
-	 * @param tag
-	 * 		Tag
-	 */
-	public Closest(Tag tag){
-		this.tag = tag;
-	}
+public record Closest(Tag tag) implements Info {
 
 	/**
 	 * 设置 Tag
 	 *
 	 * @return Tag
 	 */
-	public Tag getTag(){
+	public Tag getTag() {
 		return tag;
 	}
 
-	/**
-	 * 设置 Tag
-	 *
-	 * @param tag
-	 * 		Tag
-	 */
-	public void setTag(Tag tag){
-		this.tag = tag;
-	}
-
 	@Override
-	public String toString(){
+	public String toString() {
 		final GitInfoBuilder builder = GitInfoBuilder.getInstance("closest")
-				.append("tag", Optional.ofNullable(tag).orElse(new Tag()));
+				.append("tag", Optional.ofNullable(tag()).orElseGet(()->new Tag(null, null)));
 
 		return builder.build();
 	}
 
 	/**
 	 * Tag
+	 *
+	 * @param name
+	 * 		Tag 名称
+	 * @param commit
+	 * 		Commit
 	 */
-	public final static class Tag implements Info {
-
-		/**
-		 * Tag 名称
-		 */
-		private String name;
-
-		/**
-		 * Commit
-		 */
-		private Commit commit;
-
-		/**
-		 * 构造函数
-		 */
-		public Tag(){
-		}
-
-		/**
-		 * 构造函数
-		 *
-		 * @param name
-		 * 		Tag 名称
-		 * @param commit
-		 * 		Commit
-		 */
-		public Tag(String name, Commit commit){
-			this.name = name;
-			this.commit = commit;
-		}
+	public record Tag(String name, Commit commit) implements Info {
 
 		/**
 		 * 返回 Tag 名称
 		 *
 		 * @return Tag 名称
 		 */
-		public String getName(){
-			return name;
-		}
-
-		/**
-		 * 设置 Tag 名称
-		 *
-		 * @param name
-		 * 		Tag 名称
-		 */
-		public void setName(String name){
-			this.name = name;
+		public String getName() {
+			return name();
 		}
 
 		/**
@@ -140,54 +78,40 @@ public final class Closest implements Info {
 		 *
 		 * @return Commit
 		 */
-		public Commit getCommit(){
-			return commit;
-		}
-
-		/**
-		 * 设置 Commit
-		 *
-		 * @param commit
-		 * 		Commit
-		 */
-		public void setCommit(Commit commit){
-			this.commit = commit;
+		public Commit getCommit() {
+			return commit();
 		}
 
 		@Override
-		public String toString(){
+		public String toString() {
 			final GitInfoBuilder builder = GitInfoBuilder.getInstance("closest.tag")
-					.append("name", name)
-					.append("commit", Optional.ofNullable(commit).orElse(new Commit()));
+					.append("name", name())
+					.append("commit", Optional.ofNullable(commit()).orElseGet(()->new Commit(null)));
 
 			return builder.build();
 		}
 
 		/**
 		 * Commit
+		 *
+		 * @param count
+		 * 		Commit 总数
 		 */
-		public final static class Commit extends BaseCommit {
+		public record Commit(Integer count) implements Info {
 
 			/**
-			 * 构造函数
-			 */
-			public Commit(){
-			}
-
-			/**
-			 * 构造函数
+			 * 返回 Commit 总数
 			 *
-			 * @param count
-			 * 		Commit 总数
+			 * @return Commit 总数
 			 */
-			public Commit(int count){
-				super(count);
+			public Integer getCount() {
+				return count();
 			}
 
 			@Override
-			public String toString(){
+			public String toString() {
 				final GitInfoBuilder builder = GitInfoBuilder.getInstance("closest.tag.commit")
-						.append("count", getCount());
+						.append("count", count());
 
 				return builder.build();
 			}

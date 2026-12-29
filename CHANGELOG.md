@@ -12,6 +12,8 @@ Buession Framework Changelog
 
 - JacksonJsonSerializer 和 JacksonJsonDeserializer 使用 Jackson 3.x API
 - FastJsonJsonSerializer 和 FastJsonJsonDeserializer 标记为废弃
+- geoip DatabaseResolver 调整 response 返回值方法
+- git 实体类改为 record
 
 ### 🐞 Bug 修复
 
