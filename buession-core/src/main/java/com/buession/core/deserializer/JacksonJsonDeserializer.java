@@ -19,19 +19,18 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2025 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.core.deserializer;
 
 import com.buession.core.type.TypeReference;
 import com.buession.core.utils.Assert;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.SerializationFeature;
+import tools.jackson.databind.json.JsonMapper;
 
-import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.Arrays;
 
@@ -46,7 +45,9 @@ public class JacksonJsonDeserializer extends AbstractJsonDeserializer<ObjectMapp
 	/**
 	 * {@link ObjectMapper} 实例
 	 */
-	private final ObjectMapper objectMapper = new ObjectMapper();
+	private final ObjectMapper objectMapper = JsonMapper.builder()
+			.disable(SerializationFeature.FAIL_ON_EMPTY_BEANS)
+			.build();
 
 	/**
 	 * 构造函数
@@ -56,21 +57,14 @@ public class JacksonJsonDeserializer extends AbstractJsonDeserializer<ObjectMapp
 	}
 
 	@Override
-	public void configure(ObjectMapper object) {
-		objectMapper.registerModule(new JavaTimeModule());
-		objectMapper.disable(SerializationFeature.FAIL_ON_EMPTY_BEANS)
-				.disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
-	}
-
-	@Override
 	public <V> V deserialize(final String str) throws DeserializerException {
 		Assert.isNull(str, "String cloud not be null.");
 
 		try{
-			return objectMapper.readValue(str, new com.fasterxml.jackson.core.type.TypeReference<V>() {
+			return objectMapper.readValue(str, new tools.jackson.core.type.TypeReference<V>() {
 
 			});
-		}catch(IOException e){
+		}catch(JacksonException e){
 			throw new DeserializerException(str + " json deserialize to Object failure.", e);
 		}
 	}
@@ -81,7 +75,7 @@ public class JacksonJsonDeserializer extends AbstractJsonDeserializer<ObjectMapp
 
 		try{
 			return objectMapper.readValue(str, clazz);
-		}catch(IOException e){
+		}catch(JacksonException e){
 			final String className = clazz == null ? "null" : clazz.getName();
 			throw new DeserializerException(str + " json deserialize to " + className + " failure.", e);
 		}
@@ -92,7 +86,7 @@ public class JacksonJsonDeserializer extends AbstractJsonDeserializer<ObjectMapp
 		Assert.isNull(str, "String cloud not be null.");
 
 		try{
-			return objectMapper.readValue(str, new com.fasterxml.jackson.core.type.TypeReference<V>() {
+			return objectMapper.readValue(str, new tools.jackson.core.type.TypeReference<V>() {
 
 				@Override
 				public Type getType() {
@@ -100,7 +94,7 @@ public class JacksonJsonDeserializer extends AbstractJsonDeserializer<ObjectMapp
 				}
 
 			});
-		}catch(IOException e){
+		}catch(JacksonException e){
 			final String typeName = type == null ? "null" : type.getType().getTypeName();
 			throw new DeserializerException(str + " json deserialize to " + typeName + " failure.", e);
 		}
@@ -111,10 +105,10 @@ public class JacksonJsonDeserializer extends AbstractJsonDeserializer<ObjectMapp
 		Assert.isNull(bytes, "Bytes cloud not be null.");
 
 		try{
-			return objectMapper.readValue(bytes, new com.fasterxml.jackson.core.type.TypeReference<V>() {
+			return objectMapper.readValue(bytes, new tools.jackson.core.type.TypeReference<>() {
 
 			});
-		}catch(IOException e){
+		}catch(JacksonException e){
 			throw new DeserializerException(Arrays.toString(bytes) + " json deserialize to Object failure.", e);
 		}
 	}
@@ -125,7 +119,7 @@ public class JacksonJsonDeserializer extends AbstractJsonDeserializer<ObjectMapp
 
 		try{
 			return objectMapper.readValue(bytes, clazz);
-		}catch(IOException e){
+		}catch(JacksonException e){
 			final String className = clazz == null ? "null" : clazz.getName();
 			throw new DeserializerException(Arrays.toString(bytes) + " json deserialize to " + className + " failure.",
 					e);
@@ -137,7 +131,7 @@ public class JacksonJsonDeserializer extends AbstractJsonDeserializer<ObjectMapp
 		Assert.isNull(bytes, "Bytes cloud not be null.");
 
 		try{
-			return objectMapper.readValue(bytes, new com.fasterxml.jackson.core.type.TypeReference<V>() {
+			return objectMapper.readValue(bytes, new tools.jackson.core.type.TypeReference<>() {
 
 				@Override
 				public Type getType() {
@@ -145,7 +139,7 @@ public class JacksonJsonDeserializer extends AbstractJsonDeserializer<ObjectMapp
 				}
 
 			});
-		}catch(IOException e){
+		}catch(JacksonException e){
 			final String typeName = type == null ? "null" : type.getType().getTypeName();
 			throw new DeserializerException(Arrays.toString(bytes) + " json deserialize to " + typeName + " failure.",
 					e);

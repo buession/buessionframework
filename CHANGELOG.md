@@ -8,6 +8,10 @@ Buession Framework Changelog
 
 - [依赖库版本升级和安全漏洞修复](https://github.com/buession/buession-parent/releases/tag/v6.0.0)
 
+### 🔔 变化
+
+- JacksonJsonSerializer 和 JacksonJsonDeserializer 使用 Jackson 3.x API
+
 
 ---
 
