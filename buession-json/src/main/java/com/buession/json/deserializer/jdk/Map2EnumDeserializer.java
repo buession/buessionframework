@@ -19,27 +19,24 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2025 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
-package com.buession.json.deserializer;
+package com.buession.json.deserializer.jdk;
 
 import com.buession.core.utils.FieldUtils;
 import com.buession.core.utils.EnumUtils;
-import com.fasterxml.jackson.core.JsonParseException;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.BeanProperty;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.annotation.JacksonStdImpl;
-import com.fasterxml.jackson.databind.deser.ContextualDeserializer;
-import com.fasterxml.jackson.databind.deser.std.StdScalarDeserializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.BeanProperty;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.annotation.JacksonStdImpl;
+import tools.jackson.databind.deser.std.StdScalarDeserializer;
 
-import java.io.IOException;
 import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.Map;
@@ -51,9 +48,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author Yong.Teng
  */
 @JacksonStdImpl
-public class Map2EnumDeserializer extends StdScalarDeserializer<Enum<?>> implements ContextualDeserializer {
-
-	private final static long serialVersionUID = 519940321650314022L;
+public final class Map2EnumDeserializer extends StdScalarDeserializer<Enum<?>> {
 
 	private final static Map<String, Enum<?>> cache = new ConcurrentHashMap<>(32);
 
@@ -69,26 +64,33 @@ public class Map2EnumDeserializer extends StdScalarDeserializer<Enum<?>> impleme
 
 	@SuppressWarnings({"unchecked"})
 	@Override
-	public Enum<?> deserialize(JsonParser jsonParser, DeserializationContext deserializationContext)
-			throws IOException {
-		JsonNode node = jsonParser.getCodec().readTree(jsonParser);
-		/** 当前节点名 */
+	public Enum<?> deserialize(JsonParser jsonParser, DeserializationContext context) throws JacksonException {
+		/* 当前节点名 */
 		String fieldName = jsonParser.currentName();
-		/** 当前值 */
+		/* 当前节点值 **/
 		Object currentValue = jsonParser.currentValue();
-		Class<?> clazz = currentValue.getClass();
+		//Class<?> clazz = currentValue.getClass();
+		//System.out.println(clazz.getName());
+		System.out.println(fieldName);
+		System.out.println(currentValue);
+
+		/*
+		JsonNode node = jsonParser.getCodec().readTree(jsonParser);
+		/** 当前值 */
+		/*
 
 		try{
 			Field nodeCurrentField = clazz.getDeclaredField(fieldName);
 			Class<?> nodeCurrentFieldType = nodeCurrentField.getType();
 
 			if(nodeCurrentFieldType.isEnum() == false){
-				throw new JsonParseException(jsonParser, nodeCurrentFieldType.getName() + " is not Enum.");
+				throw new JacksonException(jsonParser, nodeCurrentFieldType.getName() + " is not Enum.");
 			}
 
 			/** 可能只是字符串 **/
+		/*
 			if(node.isEmpty()){
-				return Enum.valueOf((Class<Enum>) nodeCurrentFieldType, node.asText());
+				return Enum.valueOf((Class<Enum>) nodeCurrentFieldType, node.asString());
 			}
 
 			final String cacheKey = parseCacheKey(clazz, nodeCurrentField, node);
@@ -136,13 +138,14 @@ public class Map2EnumDeserializer extends StdScalarDeserializer<Enum<?>> impleme
 			logger.error(e.getMessage(), e);
 		}
 
+		 */
+
 		return null;
 	}
 
 	@SuppressWarnings({"unchecked"})
 	@Override
-	public JsonDeserializer<?> createContextual(DeserializationContext context, BeanProperty property)
-			throws JsonMappingException {
+	public ValueDeserializer<?> createContextual(DeserializationContext context, BeanProperty property) {
 		return new Map2EnumDeserializer((Class<Enum<?>>) property.getType().getRawClass());
 	}
 
@@ -204,8 +207,8 @@ public class Map2EnumDeserializer extends StdScalarDeserializer<Enum<?>> impleme
 			return value.equals(node.numberValue());
 		}else if(node.isBoolean() && value instanceof Boolean){
 			return value.equals(node.booleanValue());
-		}else if(node.isTextual() && value instanceof CharSequence){
-			return value.equals(node.textValue());
+		}else if(node.isString() && value instanceof CharSequence){
+			return value.equals(node.stringValue());
 		}else{
 			return false;
 		}
