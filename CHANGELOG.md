@@ -2,6 +2,16 @@ Buession Framework Changelog
 ===========================
 
 
+## [6.0.0](https://github.com/buession/buessionframework/releases/tag/v6.0.0) (2027-01-xx)
+
+### 🔨依赖升级
+
+- [依赖库版本升级和安全漏洞修复](https://github.com/buession/buession-parent/releases/tag/v6.0.0)
+
+
+---
+
+
 ## [5.0.2](https://github.com/buession/buessionframework/releases/tag/v5.0.2) (2026-12-28)
 
 ### 🔨依赖升级
