@@ -11,6 +11,11 @@ Buession Framework Changelog
 ### 🔔 变化
 
 - JacksonJsonSerializer 和 JacksonJsonDeserializer 使用 Jackson 3.x API
+- FastJsonJsonSerializer 和 FastJsonJsonDeserializer 标记为废弃
+
+### 🐞 Bug 修复
+
+- 修复从十六进制颜色创建 Color 实例错误的问题
 
 
 ---

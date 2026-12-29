@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2022 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.lang;
@@ -48,7 +48,7 @@ public class Uptime implements Serializable {
 	/**
 	 * 默认构造函数
 	 */
-	public Uptime(){
+	public Uptime() {
 	}
 
 	/**
@@ -59,7 +59,7 @@ public class Uptime implements Serializable {
 	 * @param seconds
 	 * 		自服务启动以来，经过的秒数
 	 */
-	public Uptime(int days, int seconds){
+	public Uptime(int days, int seconds) {
 		this.days = days;
 		this.seconds = seconds;
 	}
@@ -69,7 +69,7 @@ public class Uptime implements Serializable {
 	 *
 	 * @return 自服务启动以来，经过的天数
 	 */
-	public int getDays(){
+	public int getDays() {
 		return days;
 	}
 
@@ -79,7 +79,7 @@ public class Uptime implements Serializable {
 	 * @param days
 	 * 		自服务启动以来，经过的天数
 	 */
-	public void setDays(int days){
+	public void setDays(int days) {
 		this.days = days;
 	}
 
@@ -88,7 +88,7 @@ public class Uptime implements Serializable {
 	 *
 	 * @return 自服务启动以来，经过的秒数
 	 */
-	public int getSeconds(){
+	public int getSeconds() {
 		return seconds;
 	}
 
@@ -98,17 +98,13 @@ public class Uptime implements Serializable {
 	 * @param seconds
 	 * 		自服务启动以来，经过的秒数
 	 */
-	public void setSeconds(int seconds){
+	public void setSeconds(int seconds) {
 		this.seconds = seconds;
 	}
 
 	@Override
-	public String toString(){
-		final StringBuilder sb = new StringBuilder(32);
-
-		sb.append("days=").append(days).append(", ").append("seconds=").append(seconds);
-
-		return sb.toString();
+	public String toString() {
+		return "days=" + days + ", " + "seconds=" + seconds;
 	}
 
 }

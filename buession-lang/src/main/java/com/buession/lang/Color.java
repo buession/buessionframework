@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2023 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.lang;
@@ -49,7 +49,7 @@ public class Color implements Serializable {
 	/**
 	 * 构造函数
 	 */
-	public Color(){
+	public Color() {
 	}
 
 	/**
@@ -62,33 +62,33 @@ public class Color implements Serializable {
 	 * @param b
 	 * 		B
 	 */
-	public Color(int r, int g, int b){
+	public Color(int r, int g, int b) {
 		this.r = r;
 		this.g = g;
 		this.b = b;
 	}
 
-	public int getR(){
+	public int getR() {
 		return r;
 	}
 
-	public void setR(int r){
+	public void setR(int r) {
 		this.r = r;
 	}
 
-	public int getG(){
+	public int getG() {
 		return g;
 	}
 
-	public void setG(int g){
+	public void setG(int g) {
 		this.g = g;
 	}
 
-	public int getB(){
+	public int getB() {
 		return b;
 	}
 
-	public void setB(int b){
+	public void setB(int b) {
 		this.b = b;
 	}
 
@@ -97,7 +97,7 @@ public class Color implements Serializable {
 	 *
 	 * @return 16 进制颜色值
 	 */
-	public String toHex(){
+	public String toHex() {
 		int x = r % 16;
 		r = (r - x) / 16;
 		int y = g % 16;
@@ -129,26 +129,28 @@ public class Color implements Serializable {
 	 * @throws IllegalArgumentException
 	 * 		非法的参数
 	 */
-	public static Color fromHex(final String str) throws IllegalArgumentException{
+	public static Color fromHex(final String str) throws IllegalArgumentException {
 		if(str == null){
 			throw new IllegalArgumentException("Color cloud not be null.");
 		}
 
-		if(str.endsWith("#")){
+		if(str.startsWith("#")){
 			String hex = str.substring(1).toUpperCase();
 
 			if(HEX_PATTERN.matcher(hex).matches()){
-				String a, c, d;
-				int[] temp = new int[3];
-				for(int i = 0; i < 3; i++){
-					a = hex.length() == 6 ? hex.substring(i * 2, i * 2 + 2) :
-							hex.substring(i, i + 1) + hex.substring(i, i + 1);
-					c = a.substring(0, 1);
-					d = a.substring(1, 2);
-					temp[i] = str.indexOf(c) * 16 + str.indexOf(d);
+				if(hex.length() == 3){
+					StringBuilder sb = new StringBuilder();
+					for(char c : hex.toCharArray()){
+						sb.append(c).append(c);
+					}
+					hex = sb.toString();
 				}
 
-				return new Color(temp[0], temp[1], temp[2]);
+				int r = Integer.parseInt(hex.substring(0, 2), 16);
+				int g = Integer.parseInt(hex.substring(2, 4), 16);
+				int b = Integer.parseInt(hex.substring(4, 6), 16);
+
+				return new Color(r, g, b);
 			}else{
 				throw new IllegalArgumentException("Invalid hexadecimal color value.");
 			}
@@ -158,12 +160,12 @@ public class Color implements Serializable {
 	}
 
 	@Override
-	public int hashCode(){
+	public int hashCode() {
 		return Objects.hash(r, g, b);
 	}
 
 	@Override
-	public boolean equals(Object o){
+	public boolean equals(Object o) {
 		if(this == o){
 			return true;
 		}
@@ -177,7 +179,7 @@ public class Color implements Serializable {
 	}
 
 	@Override
-	public String toString(){
+	public String toString() {
 		return "" + r + ',' + g + ',' + b;
 	}
 
