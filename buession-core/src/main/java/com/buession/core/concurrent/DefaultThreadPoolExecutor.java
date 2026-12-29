@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2024 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.core.concurrent;
@@ -31,7 +31,6 @@ import java.util.Optional;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadPoolExecutor;
-import java.util.function.Supplier;
 
 /**
  * 默认线程池执行器
@@ -41,6 +40,9 @@ import java.util.function.Supplier;
  */
 public class DefaultThreadPoolExecutor extends ThreadPoolExecutor {
 
+	/**
+	 * 默认空闲线程存活时间
+	 */
 	public final static long DEFAULT_KEEP_ALIVE_TIME = 60;
 
 	/**
@@ -57,29 +59,20 @@ public class DefaultThreadPoolExecutor extends ThreadPoolExecutor {
 	 * 		线程池配置
 	 */
 	public DefaultThreadPoolExecutor(final ThreadPoolConfiguration configuration) {
-		super(initValue(configuration.getCorePoolSize(), ()->Runtime.getRuntime().availableProcessors() << 1),
+		super(configuration.getCorePoolSize() >= 0 ? configuration.getCorePoolSize() :
+						Runtime.getRuntime().availableProcessors() << 1,
 				configuration.getMaximumPoolSize() > 0 ? configuration.getMaximumPoolSize() :
 						Runtime.getRuntime().availableProcessors() << 1,
-				initValue(configuration.getKeepAliveTime(), ()->DEFAULT_KEEP_ALIVE_TIME),
-				configuration.getKeepAliveTimeUnit(), initValue(configuration.getWorkQueue(), LinkedBlockingQueue::new),
-				initValue(configuration.getThreadFactory(), ()->createDefaultThreadFactory(configuration)));
+				configuration.getKeepAliveTime() >= 0 ? configuration.getKeepAliveTime() : DEFAULT_KEEP_ALIVE_TIME,
+				configuration.getKeepAliveTimeUnit(),
+				Optional.ofNullable(configuration.getWorkQueue()).orElseGet(LinkedBlockingQueue::new),
+				Optional.ofNullable(configuration.getThreadFactory())
+						.orElseGet(()->createDefaultThreadFactory(configuration)));
 
 		final PropertyMapper propertyMapper = PropertyMapper.get().alwaysApplyingWhenNonNull();
 
 		propertyMapper.from(configuration.getAllowCoreThreadTimeOut()).to(this::allowCoreThreadTimeOut);
 		propertyMapper.from(configuration.getRejectedHandler()).to(this::setRejectedExecutionHandler);
-	}
-
-	protected static int initValue(final int value, final Supplier<Integer> defaultValue) {
-		return value >= 0 ? value : defaultValue.get();
-	}
-
-	protected static long initValue(final long value, final Supplier<Long> defaultValue) {
-		return value >= 0 ? value : defaultValue.get();
-	}
-
-	protected static <T> T initValue(final T value, final Supplier<T> defaultValue) {
-		return Optional.ofNullable(value).orElse(defaultValue.get());
 	}
 
 	protected static ThreadFactory createDefaultThreadFactory(final ThreadPoolConfiguration configuration) {
