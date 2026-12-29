@@ -21,7 +21,7 @@
  * +------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										|
  * | Author: Yong.Teng <webmaster@buession.com> 													|
- * | Copyright @ 2013-2025 Buession.com Inc.														|
+ * | Copyright @ 2013-2026 Buession.com Inc.														|
  * +------------------------------------------------------------------------------------------------+
  */
 package com.buession.geoip;
@@ -192,8 +192,7 @@ public class DatabaseResolver extends AbstractResolver {
 			throws IOException {
 		Assert.isNull(database, "Database could not be null.");
 		this.reader = new DatabaseReader.Builder(database).fileMode(fileMode).withCache(cache).build();
-		this.asnReader = getDefaultAsnReaderBuilder().fileMode(fileMode).withCache(cache)
-				.build();
+		this.asnReader = getDefaultAsnReaderBuilder().fileMode(fileMode).withCache(cache).build();
 	}
 
 	/**
@@ -654,7 +653,7 @@ public class DatabaseResolver extends AbstractResolver {
 		final CountryConverter countryConverter = new CountryConverter();
 		final CountryResponse response = reader.country(ipAddress);
 
-		return countryConverter.converter(response.getCountry(), response, locale);
+		return countryConverter.converter(response.country(), response, locale);
 	}
 
 	@Override
@@ -662,7 +661,7 @@ public class DatabaseResolver extends AbstractResolver {
 		final CityConverter cityConverter = new CityConverter();
 		final CityResponse response = reader.city(ipAddress);
 
-		return cityConverter.converter(response.getCity(), response, locale);
+		return cityConverter.converter(response.city(), response, locale);
 	}
 
 	@Override
@@ -674,23 +673,23 @@ public class DatabaseResolver extends AbstractResolver {
 
 		final CityResponse response = reader.city(ipAddress);
 		final AsnResponse asnResponse = asnReader == null ? null : asnReader.asn(ipAddress);
-		final com.maxmind.geoip2.record.Location location = response.getLocation();
+		final com.maxmind.geoip2.record.Location location = response.location();
 
 		traitsConverter.setAsnResponse(asnResponse);
 
-		final Continent continent = continentConverter.converter(response.getContinent(), locale);
-		final Country country = countryConverter.converter(response.getCountry(), locale);
-		final District district = cityConverter.converter(response.getCity(), response, locale);
-		final Traits traits = traitsConverter.converter(response.getTraits(), locale);
-		final Geo geo = new Geo(location.getLatitude(), location.getLongitude(), location.getAccuracyRadius());
-		final TimeZone timeZone = location.getTimeZone() == null ? null : TimeZone.getTimeZone(location.getTimeZone());
+		final Continent continent = continentConverter.converter(response.continent(), locale);
+		final Country country = countryConverter.converter(response.country(), locale);
+		final District district = cityConverter.converter(response.city(), response, locale);
+		final Traits traits = traitsConverter.converter(response.traits(), locale);
+		final Geo geo = new Geo(location.latitude(), location.longitude(), location.accuracyRadius());
+		final TimeZone timeZone = location.timeZone() == null ? null : TimeZone.getTimeZone(location.timeZone());
 
 		return new Location(continent, country, district, traits, geo, timeZone);
 	}
 
 	@Override
 	public Metadata getMetadata() {
-		return reader.getMetadata();
+		return reader.metadata();
 	}
 
 	@Override
