@@ -34,6 +34,7 @@ import com.buession.core.utils.Assert;
  * @author Yong.Teng
  * @since 2.3.0
  */
+@Deprecated
 public class FastJsonJsonDeserializer extends AbstractJsonDeserializer<JSON> {
 
 	@Override

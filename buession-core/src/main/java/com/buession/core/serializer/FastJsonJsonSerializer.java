@@ -36,6 +36,7 @@ import java.nio.charset.Charset;
  *
  * @author Yong.Teng
  */
+@Deprecated
 public class FastJsonJsonSerializer extends AbstractJsonSerializer<JSON> {
 
 	@Override
