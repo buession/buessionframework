@@ -21,10 +21,51 @@
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
  * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
- */package com.buession.json.deserializer.jdk;/**
- * 
+ */
+package com.buession.json.deserializer.jdk;
+
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.annotation.JacksonStdImpl;
+import tools.jackson.databind.deser.jdk.JavaUtilDateDeserializer;
+
+import java.text.DateFormat;
+import java.util.Date;
+
+/**
+ * 将 Unix 时间戳反序列化 {@link java.util.Date}
  *
  * @author Yong.Teng
  * @since 6.0.0
- */public class DateUnixTimestampDeserializer {
+ */
+@JacksonStdImpl
+public final class DateUnixTimestampDeserializer extends JavaUtilDateDeserializer {
+
+	public DateUnixTimestampDeserializer() {
+		super();
+	}
+
+	public DateUnixTimestampDeserializer(DateUnixTimestampDeserializer base, DateFormat df, String formatString) {
+		super(base, df, formatString);
+	}
+
+	@Override
+	protected DateUnixTimestampDeserializer withDateFormat(DateFormat df, String formatString) {
+		return new DateUnixTimestampDeserializer(this, df, formatString);
+	}
+
+	@Override
+	protected Date _parseDate(JsonParser parser, DeserializationContext context) throws JacksonException {
+		return operatorTime(super._parseDate(parser, context));
+	}
+
+	private static Date operatorTime(Date date) {
+		if(date != null){
+			date.setTime(date.getTime() * 1000L);
+		}
+
+		return date;
+	}
+
 }

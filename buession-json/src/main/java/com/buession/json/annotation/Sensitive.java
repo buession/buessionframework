@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2022 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.json.annotation;
@@ -28,9 +28,8 @@ import com.buession.json.serializer.SensitiveSerializer;
 import com.buession.json.strategy.ISensitiveStrategy;
 import com.buession.json.strategy.NoneSensitiveStrategy;
 import com.buession.json.strategy.SensitiveStrategy;
-import com.buession.json.strategy.UsernameSensitiveStrategy;
 import com.fasterxml.jackson.annotation.JacksonAnnotationsInside;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.databind.annotation.JsonSerialize;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

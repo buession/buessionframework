@@ -21,10 +21,37 @@
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
  * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
- */package com.buession.json.serializer.jdk;/**
- * 
+ */
+package com.buession.json.serializer.jdk;
+
+import tools.jackson.databind.ext.sql.JavaSqlDateSerializer;
+
+import java.text.DateFormat;
+
+/**
+ * 将 {@link java.sql.Date} 序列化为 Unix 时间戳
  *
  * @author Yong.Teng
  * @since 6.0.0
- */public class SqlDateUnixTimestampSerializer {
+ */
+public final class SqlDateUnixTimestampSerializer extends JavaSqlDateSerializer {
+
+	public SqlDateUnixTimestampSerializer() {
+		super();
+	}
+
+	public SqlDateUnixTimestampSerializer(Boolean useTimestamp, DateFormat customFormat) {
+		super(useTimestamp, customFormat);
+	}
+
+	@Override
+	public SqlDateUnixTimestampSerializer withFormat(Boolean timestamp, DateFormat customFormat) {
+		return new SqlDateUnixTimestampSerializer(timestamp, customFormat);
+	}
+
+	@Override
+	protected long _timestamp(java.sql.Date value) {
+		return value == null ? 0L : value.getTime() / 1000L;
+	}
+
 }

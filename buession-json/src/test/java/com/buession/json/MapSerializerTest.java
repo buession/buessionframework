@@ -24,15 +24,12 @@
  */
 package com.buession.json;
 
-import com.buession.json.annotation.JsonEnum2Map;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 
-import java.io.IOException;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
@@ -43,23 +40,19 @@ import java.util.List;
 public class MapSerializerTest {
 
 	@Test
-	public void enum2MapSerializer() {
+	public void enum2MapSerializer() throws JacksonException {
 		Example example = new Example();
 
 		example.setGender(Gender.FEMALE);
 
 		ObjectMapper objectMapper = new ObjectMapper();
-		try{
-			System.out.println(objectMapper.writeValueAsString(example));
-		}catch(JsonProcessingException e){
-			e.printStackTrace();
-		}
+		System.out.println(objectMapper.writeValueAsString(example));
 	}
 
 	@Test
 	public void map2EnumDeserizlizer() {
-		String str = "[{\"id\":1,\"customerId\":1,\"customer\":null,\"email\":\"webmaster@liangvi.com\"," +
-				"\"password\":null,\"salt\":null,\"realName\":\"腾勇\",\"mobile\":\"13438174292\"," +
+		String str = "[{\"id\":1,\"customerId\":1,\"customer\":null,\"email\":\"webmaster@buession.com\"," +
+				"\"password\":null,\"salt\":null,\"realName\":\"腾勇\",\"mobile\":\"13800138000\"," +
 				"\"createdAt\":1487421335000,\"createdIp\":\"127.0.0.1\",\"createdLocation\":null,\"loginTimes\":265," +
 
 				"\"loginAt\":1524409881000," + "\"loginIp\":\"0:0:0:0:0:0:0:1\"," + "\"loginLocation\":null," +
@@ -67,19 +60,13 @@ public class MapSerializerTest {
 				"\"lastLoginLocation\":null," + "\"status\":{\"value\":1," + "\"description\":\"正常\"}}]";
 
 		ObjectMapper objectMapper = new ObjectMapper();
-		objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+		//objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
-		try{
-			List<User> users = objectMapper.readValue(str, new TypeReference<List<User>>() {
+		List<User> users = objectMapper.readValue(str, new TypeReference<>() {
 
-			});
+		});
 
-			System.out.println(users.get(0).getStatus());
-		}catch(JsonProcessingException e){
-			e.printStackTrace();
-		}catch(IOException e){
-			e.printStackTrace();
-		}
+		System.out.println(users.get(0).getStatus());
 	}
 
 	@Test
@@ -87,25 +74,17 @@ public class MapSerializerTest {
 		String str = "{\"gender\":{\"value\":1," + "\"desc\":\"女\"}}";
 
 		ObjectMapper objectMapper = new ObjectMapper();
-		objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+		//objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
-		try{
-			Example user = objectMapper.readValue(str, Example.class);
 
-			System.out.println(user.getGender());
-		}catch(JsonProcessingException e){
-			e.printStackTrace();
-		}catch(IOException e){
-			e.printStackTrace();
-		}
+		Example user = objectMapper.readValue(str, Example.class);
+		System.out.println(user.getGender());
 	}
 
 	private final static class Example {
 
-		@JsonEnum2Map
 		private Gender gender;
 
-		@JsonEnum2Map
 		public Gender getGender() {
 			return gender;
 		}
@@ -164,7 +143,6 @@ public class MapSerializerTest {
 
 		private String lastLoginIp;
 
-		@JsonEnum2Map
 		private Status status;
 
 		@JsonIgnore
@@ -282,7 +260,6 @@ public class MapSerializerTest {
 			this.lastLoginIp = lastLoginIp;
 		}
 
-		@JsonEnum2Map
 		public Status getStatus() {
 			return status;
 		}

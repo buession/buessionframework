@@ -26,9 +26,9 @@ package com.buession.json;
 
 import com.buession.json.annotation.Sensitive;
 import com.buession.json.strategy.SensitiveStrategy;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 /**
  * @author Yong.Teng
@@ -37,7 +37,7 @@ import org.junit.jupiter.api.Test;
 public class SensitiveTest {
 
 	@Test
-	public void sensitive() {
+	public void sensitive() throws JacksonException {
 		User user = new User();
 
 		user.setUsername("github");
@@ -56,11 +56,7 @@ public class SensitiveTest {
 		user.setQq2("2513290410");
 
 		ObjectMapper objectMapper = new ObjectMapper();
-		try{
-			System.out.println(objectMapper.writeValueAsString(user));
-		}catch(JsonProcessingException e){
-			e.printStackTrace();
-		}
+		System.out.println(objectMapper.writeValueAsString(user));
 	}
 
 	private final static class User {

@@ -21,10 +21,38 @@
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
  * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
- */package com.buession.json.serializer.jdk;/**
- * 
+ */
+package com.buession.json.serializer.jdk;
+
+import tools.jackson.databind.ser.jdk.JavaUtilCalendarSerializer;
+
+import java.text.DateFormat;
+import java.util.Calendar;
+
+/**
+ * 将 {@link java.util.Calendar} 序列化为 Unix 时间戳
  *
  * @author Yong.Teng
  * @since 6.0.0
- */public class CalendarUnixTimestampSerializer {
+ */
+public final class CalendarUnixTimestampSerializer extends JavaUtilCalendarSerializer {
+
+	public CalendarUnixTimestampSerializer() {
+		super();
+	}
+
+	public CalendarUnixTimestampSerializer(Boolean useTimestamp, DateFormat customFormat) {
+		super(useTimestamp, customFormat);
+	}
+
+	@Override
+	public CalendarUnixTimestampSerializer withFormat(Boolean timestamp, DateFormat customFormat) {
+		return new CalendarUnixTimestampSerializer(timestamp, customFormat);
+	}
+
+	@Override
+	protected long _timestamp(Calendar value) {
+		return value == null ? 0L : value.getTimeInMillis() / 1000L;
+	}
+
 }

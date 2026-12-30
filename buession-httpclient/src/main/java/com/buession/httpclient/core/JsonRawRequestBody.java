@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2022 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.httpclient.core;
@@ -36,7 +36,7 @@ public class JsonRawRequestBody<V> extends AbstractRawRequestBody<V> {
 	/**
 	 * 构造函数
 	 */
-	public JsonRawRequestBody(){
+	public JsonRawRequestBody() {
 		this(null);
 	}
 
@@ -46,7 +46,7 @@ public class JsonRawRequestBody<V> extends AbstractRawRequestBody<V> {
 	 * @param content
 	 * 		请求体
 	 */
-	public JsonRawRequestBody(V content){
+	public JsonRawRequestBody(V content) {
 		super(ContentType.APPLICATION_JSON, content);
 	}
 
@@ -58,7 +58,7 @@ public class JsonRawRequestBody<V> extends AbstractRawRequestBody<V> {
 	 * @param contentLength
 	 * 		请求体大小
 	 */
-	public JsonRawRequestBody(V content, long contentLength){
+	public JsonRawRequestBody(V content, long contentLength) {
 		super(ContentType.APPLICATION_JSON, content, contentLength);
 	}
 
@@ -72,7 +72,7 @@ public class JsonRawRequestBody<V> extends AbstractRawRequestBody<V> {
 	 *
 	 * @since 1.2.1
 	 */
-	public JsonRawRequestBody(V content, Charset charset){
+	public JsonRawRequestBody(V content, Charset charset) {
 		super(ContentType.APPLICATION_JSON, content, charset);
 	}
 
@@ -88,7 +88,7 @@ public class JsonRawRequestBody<V> extends AbstractRawRequestBody<V> {
 	 *
 	 * @since 1.2.1
 	 */
-	public JsonRawRequestBody(V content, long contentLength, Charset charset){
+	public JsonRawRequestBody(V content, long contentLength, Charset charset) {
 		super(ContentType.APPLICATION_JSON, content, contentLength, charset);
 	}
 

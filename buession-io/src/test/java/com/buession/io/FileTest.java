@@ -25,8 +25,9 @@
 package com.buession.io;
 
 import com.buession.io.file.File;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 
@@ -44,7 +45,7 @@ public class FileTest {
 	}
 
 	@Test
-	public void jsonEncode() throws IOException {
+	public void jsonEncode() throws JacksonException {
 		File file = new File("tmp.jpeg");
 
 		ObjectMapper objectMapper = new ObjectMapper();

@@ -19,16 +19,16 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2022 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.json.annotation;
 
-import com.buession.json.deserializer.DateDeserializers;
-import com.buession.json.serializer.DateSerializers;
+import com.buession.json.deserializer.jdk.DateUnixTimestampDeserializer;
+import com.buession.json.serializer.jdk.DateUnixTimestampSerializer;
 import com.fasterxml.jackson.annotation.JacksonAnnotationsInside;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.databind.annotation.JsonDeserialize;
+import tools.jackson.databind.annotation.JsonSerialize;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -45,8 +45,8 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 @Target({ElementType.FIELD, ElementType.METHOD})
 @JacksonAnnotationsInside
-@JsonSerialize(using = DateSerializers.DateUnixTimestampSerializer.class)
-@JsonDeserialize(using = DateDeserializers.DateUnixTimestampDeserializer.class)
+@JsonSerialize(using = DateUnixTimestampSerializer.class)
+@JsonDeserialize(using = DateUnixTimestampDeserializer.class)
 public @interface DateUnixTimestamp {
 
 }

@@ -10,10 +10,11 @@ Buession Framework Changelog
 
 ### 🔔 变化
 
-- JacksonJsonSerializer 和 JacksonJsonDeserializer 使用 Jackson 3.x API
+- Jackson 使用 3.x API
 - FastJsonJsonSerializer 和 FastJsonJsonDeserializer 标记为废弃
 - geoip DatabaseResolver 调整 response 返回值方法
 - git 实体类改为 record
+- 删除 jackson Enum 序列化为 Map 和 Map 反序列化为 Enum 的功能
 
 ### 🐞 Bug 修复
 

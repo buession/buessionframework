@@ -24,5 +24,6 @@
  */
 /**
  * @author Yong.Teng
+ * @since 6.0.0
  */
-package com.buession.json.deserializer;
+package com.buession.json.deserializer.jdk;

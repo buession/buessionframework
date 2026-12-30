@@ -21,10 +21,40 @@
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
  * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
- */package com.buession.json.serializer.jdk;/**
- * 
+ */
+package com.buession.json.serializer.jdk;
+
+import tools.jackson.databind.annotation.JacksonStdImpl;
+import tools.jackson.databind.ser.jdk.JavaUtilDateSerializer;
+
+import java.text.DateFormat;
+import java.util.Date;
+
+/**
+ * 将 {@link java.util.Date} 序列化为 Unix 时间戳
  *
  * @author Yong.Teng
  * @since 6.0.0
- */public class DateUnixTimestampSerializer {
+ */
+@JacksonStdImpl
+public final class DateUnixTimestampSerializer extends JavaUtilDateSerializer {
+
+	public DateUnixTimestampSerializer() {
+		super();
+	}
+
+	public DateUnixTimestampSerializer(Boolean useTimestamp, DateFormat customFormat) {
+		super(useTimestamp, customFormat);
+	}
+
+	@Override
+	public DateUnixTimestampSerializer withFormat(Boolean timestamp, DateFormat customFormat) {
+		return new DateUnixTimestampSerializer(timestamp, customFormat);
+	}
+
+	@Override
+	protected long _timestamp(Date value) {
+		return value == null ? 0L : value.getTime() / 1000L;
+	}
+
 }

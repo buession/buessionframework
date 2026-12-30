@@ -26,15 +26,12 @@ package com.buession.io.json.serializer;
 
 import com.buession.io.MimeType;
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.BeanProperty;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import com.fasterxml.jackson.databind.ser.ContextualSerializer;
-import com.fasterxml.jackson.databind.ser.std.StdScalarSerializer;
-
-import java.io.IOException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.BeanProperty;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ValueSerializer;
+import tools.jackson.databind.ser.std.StdScalarSerializer;
 
 /**
  * {@link MimeType} 序列化为字符串
@@ -42,9 +39,7 @@ import java.io.IOException;
  * @author Yong.Teng
  * @since 1.3.2
  */
-public class MimeTypeStringSerializer extends StdScalarSerializer<MimeType> implements ContextualSerializer {
-
-	private final static long serialVersionUID = 6096763941152821826L;
+public class MimeTypeStringSerializer extends StdScalarSerializer<MimeType> {
 
 	public MimeTypeStringSerializer() {
 		super(MimeType.class, false);
@@ -55,8 +50,8 @@ public class MimeTypeStringSerializer extends StdScalarSerializer<MimeType> impl
 	}
 
 	@Override
-	public void serialize(MimeType value, JsonGenerator jsonGenerator, SerializerProvider serializers)
-			throws IOException {
+	public void serialize(MimeType value, JsonGenerator jsonGenerator, SerializationContext ctxt)
+			throws JacksonException {
 		if(value == null){
 			jsonGenerator.writeNull();
 		}else{
@@ -66,9 +61,8 @@ public class MimeTypeStringSerializer extends StdScalarSerializer<MimeType> impl
 
 	@SuppressWarnings({"unchecked"})
 	@Override
-	public JsonSerializer<?> createContextual(SerializerProvider provider, BeanProperty property)
-			throws JsonMappingException {
-		JsonFormat.Value format = findFormatOverrides(provider, property, handledType());
+	public ValueSerializer<?> createContextual(SerializationContext ctxt, BeanProperty property) {
+		JsonFormat.Value format = findFormatOverrides(ctxt, property, handledType());
 		return format == null ? this :
 				new MimeTypeStringSerializer((Class<MimeType>) property.getType().getRawClass());
 	}

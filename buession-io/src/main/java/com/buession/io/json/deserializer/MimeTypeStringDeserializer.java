@@ -25,17 +25,12 @@
 package com.buession.io.json.deserializer;
 
 import com.buession.io.MimeType;
-import com.fasterxml.jackson.core.JacksonException;
-import com.fasterxml.jackson.core.JsonParseException;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.BeanProperty;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.deser.ContextualDeserializer;
-import com.fasterxml.jackson.databind.deser.std.StdScalarDeserializer;
-
-import java.io.IOException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.BeanProperty;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.deser.std.StdScalarDeserializer;
 
 /**
  * 字符串反序列化为 {@link MimeType}
@@ -43,9 +38,7 @@ import java.io.IOException;
  * @author Yong.Teng
  * @since 2.0.0
  */
-public class MimeTypeStringDeserializer extends StdScalarDeserializer<MimeType> implements ContextualDeserializer {
-
-	private final static long serialVersionUID = 2065725897002881112L;
+public class MimeTypeStringDeserializer extends StdScalarDeserializer<MimeType> {
 
 	public MimeTypeStringDeserializer() {
 		super(MimeType.class);
@@ -57,7 +50,7 @@ public class MimeTypeStringDeserializer extends StdScalarDeserializer<MimeType> 
 
 	@Override
 	public MimeType deserialize(JsonParser jsonParser, DeserializationContext context)
-			throws IOException, JacksonException {
+			throws JacksonException {
 		Object currentValue = jsonParser.currentValue();
 		Class<?> clazz = currentValue.getClass();
 
@@ -65,19 +58,18 @@ public class MimeTypeStringDeserializer extends StdScalarDeserializer<MimeType> 
 			try{
 				return MimeType.parse(currentValue.toString());
 			}catch(Exception e){
-				throw new JsonParseException(jsonParser, e.getMessage(), jsonParser.currentLocation(), e);
+				return (MimeType) context.handleUnexpectedToken(getValueType(context), jsonParser.currentToken(),
+						jsonParser, e.getMessage());
 			}
 		}
 
-		throw new JsonParseException(jsonParser,
-				clazz.getName() + " cloud not deserialize to: " + MimeType.class.getName(),
-				jsonParser.currentLocation());
+		return (MimeType) context.handleUnexpectedToken(getValueType(context), jsonParser.currentToken(),
+				jsonParser, clazz.getName() + " cloud not deserialize to: " + MimeType.class.getName());
 	}
 
 	@SuppressWarnings({"unchecked"})
 	@Override
-	public JsonDeserializer<?> createContextual(DeserializationContext context, BeanProperty property)
-			throws JsonMappingException {
+	public ValueDeserializer<?> createContextual(DeserializationContext context, BeanProperty property) {
 		return new MimeTypeStringDeserializer((Class<MimeType>) property.getType().getRawClass());
 	}
 

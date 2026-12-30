@@ -19,7 +19,7 @@
  * +-------------------------------------------------------------------------------------------------------+
  * | License: http://www.apache.org/licenses/LICENSE-2.0.txt 										       |
  * | Author: Yong.Teng <webmaster@buession.com> 													       |
- * | Copyright @ 2013-2024 Buession.com Inc.														       |
+ * | Copyright @ 2013-2026 Buession.com Inc.														       |
  * +-------------------------------------------------------------------------------------------------------+
  */
 package com.buession.json.serializer;
@@ -30,16 +30,14 @@ import com.buession.json.annotation.Sensitive;
 import com.buession.json.strategy.ISensitiveStrategy;
 import com.buession.json.strategy.NoneSensitiveStrategy;
 import com.buession.lang.Constants;
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.BeanProperty;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import com.fasterxml.jackson.databind.annotation.JacksonStdImpl;
-import com.fasterxml.jackson.databind.ser.ContextualSerializer;
-import com.fasterxml.jackson.databind.ser.std.StdScalarSerializer;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.BeanProperty;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ValueSerializer;
+import tools.jackson.databind.annotation.JacksonStdImpl;
+import tools.jackson.databind.ser.std.StdScalarSerializer;
 
-import java.io.IOException;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -50,29 +48,33 @@ import java.util.concurrent.ConcurrentHashMap;
  * @since 1.3.1
  */
 @JacksonStdImpl
-public class SensitiveSerializer extends StdScalarSerializer<CharSequence> implements ContextualSerializer {
+public class SensitiveSerializer extends StdScalarSerializer<CharSequence> {
 
-	private final static long serialVersionUID = 5197972718452230362L;
+	private final ISensitiveStrategy strategy;
 
-	private ISensitiveStrategy strategy;
+	private final String format;
 
-	private String format;
+	private final String replacement;
 
-	private String replacement;
-
-	private final static Map<String, ISensitiveStrategy> SENSITIVE_STRATEGY_CACHE = new ConcurrentHashMap<>(
-			8);
+	private final static Map<String, ISensitiveStrategy> SENSITIVE_STRATEGY_CACHE = new ConcurrentHashMap<>(8);
 
 	public SensitiveSerializer() {
+		this(new NoneSensitiveStrategy(""), "", "***");
+	}
+
+	public SensitiveSerializer(ISensitiveStrategy strategy, String format, String replacement) {
 		super(CharSequence.class);
+		this.strategy = strategy;
+		this.format = format;
+		this.replacement = replacement;
 	}
 
 	@Override
-	public void serialize(CharSequence value, JsonGenerator jsonGenerator, SerializerProvider serializerProvider)
-			throws IOException {
+	public void serialize(CharSequence value, JsonGenerator jsonGenerator, SerializationContext context)
+			throws JacksonException {
 		if(value == null){
 			jsonGenerator.writeNull();
-		}else if(value.length() == 0){
+		}else if(value.isEmpty()){
 			jsonGenerator.writeString(Constants.EMPTY_STRING);
 		}else{
 			String str;
@@ -89,32 +91,31 @@ public class SensitiveSerializer extends StdScalarSerializer<CharSequence> imple
 	}
 
 	@Override
-	public JsonSerializer<?> createContextual(SerializerProvider provider, BeanProperty property)
-			throws JsonMappingException {
+	public ValueSerializer<?> createContextual(SerializationContext context, BeanProperty property) {
 		Sensitive annotation = property.getAnnotation(Sensitive.class);
 
 		if(Objects.nonNull(annotation) && CharSequence.class.isAssignableFrom(property.getType().getRawClass())){
-			this.format = annotation.format();
-			this.replacement = annotation.replacement();
+			String replacement = annotation.replacement();
+			ISensitiveStrategy strategy;
 
-			if(Validate.isEmpty(this.format)){
+			if(Validate.isEmpty(annotation.format())){
 				if(annotation.strategyType() != NoneSensitiveStrategy.class){
-					this.strategy =
-							SENSITIVE_STRATEGY_CACHE.computeIfAbsent(
-									annotation.strategyType().getName() + '@' + replacement,
-									(key)->ClassUtils.instantiate(annotation.strategyType(), replacement));
+					strategy = SENSITIVE_STRATEGY_CACHE.computeIfAbsent(
+							annotation.strategyType().getName() + '@' + replacement,
+							(key)->ClassUtils.instantiate(annotation.strategyType(), replacement));
 				}else{
-					this.strategy =
-							SENSITIVE_STRATEGY_CACHE.computeIfAbsent(
-									annotation.strategy().getStrategy().getName() + '@' + replacement,
-									(key)->ClassUtils.instantiate(annotation.strategy().getStrategy(), replacement));
+					strategy = SENSITIVE_STRATEGY_CACHE.computeIfAbsent(
+							annotation.strategy().getStrategy().getName() + '@' + replacement,
+							(key)->ClassUtils.instantiate(annotation.strategy().getStrategy(), replacement));
 				}
+			}else{
+				strategy = new NoneSensitiveStrategy("");
 			}
 
-			return this;
+			return new SensitiveSerializer(strategy, annotation.format(), replacement);
 		}
 
-		return provider.findValueSerializer(property.getType(), property);
+		return this;
 	}
 
 }

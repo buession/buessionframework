@@ -25,10 +25,10 @@
 package com.buession.httpclient.core;
 
 import com.buession.core.converter.Converter;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.function.Function;
 
@@ -58,7 +58,7 @@ public class RequestBodyConverters {
 			try{
 				String str = objectMapper.writeValueAsString(requestBody.getContent());
 				return function.apply(str);
-			}catch(JsonProcessingException e){
+			}catch(JacksonException e){
 				if(logger.isErrorEnabled()){
 					logger.error("{} convert to JSON String error.", requestBody.getClass().getName(), e);
 				}
